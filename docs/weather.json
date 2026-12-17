@@ -1,0 +1,65 @@
+{
+  "metrics": {
+    "leaves": {
+      "mean": 18.6857,
+      "percent": 38.686
+    },
+    "ginkgoShadow": {
+      "mean": 3.104,
+      "percent": 13.122
+    },
+    "planted": {
+      "mean": 12.7495,
+      "percent": 29.818
+    },
+    "wall": {
+      "mean": 0,
+      "percent": 0
+    },
+    "shrubs": {
+      "mean": 6.1364,
+      "percent": 14.206
+    },
+    "windWrap": {
+      "mean": 0.0016,
+      "percent": 0.003
+    },
+    "shadowMovement": {
+      "mean": 24.0117,
+      "percent": 50.299
+    },
+    "sunrise": {
+      "mean": 92.0164,
+      "percent": 97.955
+    },
+    "sunset": {
+      "mean": 84.517,
+      "percent": 97.311
+    },
+    "repeating": {
+      "mean": 0,
+      "percent": 0
+    },
+    "night": {
+      "mean": 87.194,
+      "percent": 99.123
+    },
+    "fixtures": 24,
+    "graphicsError": 0,
+    "frontAtNight": {
+      "mean": 29.4114,
+      "percent": 49.506
+    },
+    "backAtNight": {
+      "mean": 0.598,
+      "percent": 1.645
+    },
+    "frontAtNoon": {
+      "mean": 0,
+      "percent": 0
+    }
+  },
+  "clock": true,
+  "controls": true,
+  "compareFreeze": true
+}

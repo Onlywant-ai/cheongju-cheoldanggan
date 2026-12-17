@@ -1,0 +1,29 @@
+{
+  "name": "cheongju-iron-flagpole",
+  "version": "2.0.0",
+  "description": "오후 두 시, 청주 용두사지 철당간 앞에서 시작하는 3D 산책",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node tools/bundle.mjs",
+    "test:pages": "node tools/check-pages.mjs",
+    "test": "node tools/verify.mjs tour && node tools/weather-check.mjs",
+    "graphics": "node tools/lettering.mjs",
+    "extract": "node tools/recreate.mjs extract",
+    "bake": "node tools/bake.mjs 1536",
+    "rebuild": "node tools/recreate.mjs rebuild",
+    "photos": "node tools/recreate.mjs photos",
+    "day": "node tools/film.mjs day",
+    "study": "node tools/recreate.mjs study",
+    "kit": "python tools/kit.py",
+    "art": "node tools/shop-art.mjs",
+    "all": "npm run rebuild && npm run study && npm run photos && npm run day && npm test"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0"
+  }
+}

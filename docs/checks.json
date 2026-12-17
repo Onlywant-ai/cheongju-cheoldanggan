@@ -1,0 +1,119 @@
+{
+  "geometry": {
+    "reflect": true,
+    "hdr": true,
+    "samples": 4,
+    "size": 4096,
+    "triangles": 3456535,
+    "batches": 240,
+    "fixtures": 24,
+    "movingBatches": 64
+  },
+  "arrival": {
+    "start": 14,
+    "periodSeconds": 120,
+    "clean": true,
+    "firstKeyMoves": true,
+    "manualHide": true
+  },
+  "clouds": {
+    "sky": 22.13623,
+    "paving": 0.00199,
+    "sameAfterRedraw": 0,
+    "loop": 0,
+    "boundaryStep": 0.04392,
+    "reflect": true,
+    "pole": 0.04298,
+    "windows": 18.33261,
+    "solarDisc": 255
+  },
+  "walk": {
+    "bookmarks": 15,
+    "reachableGridPoints": 182284,
+    "totalClearPoints": 182284,
+    "connectedAreaM2": 455.71,
+    "routePoints": 10,
+    "framesChecked": 5041,
+    "fenceStopDistancesM": [
+      3.81,
+      3.32,
+      3.77,
+      3.23
+    ]
+  },
+  "plantViews": [
+    {
+      "index": 10,
+      "name": "bed",
+      "walk": true
+    },
+    {
+      "index": 11,
+      "name": "cafe",
+      "walk": true
+    }
+  ],
+  "comparisons": [
+    {
+      "mode": 1,
+      "camera": 2,
+      "meanDelta": 12.03,
+      "percent10": 25.349
+    },
+    {
+      "mode": 2,
+      "camera": 3,
+      "meanDelta": 6.276,
+      "percent10": 14.501
+    },
+    {
+      "mode": 3,
+      "camera": 2,
+      "meanDelta": 11.957,
+      "percent10": 40.738
+    },
+    {
+      "mode": 4,
+      "camera": 5,
+      "meanDelta": 19.499,
+      "percent10": 29.503
+    },
+    {
+      "mode": 5,
+      "camera": 7,
+      "meanDelta": 17.666,
+      "percent10": 75.704
+    },
+    {
+      "mode": 6,
+      "camera": 1,
+      "meanDelta": 32.699,
+      "percent10": 90.323
+    }
+  ],
+  "completeTour": [
+    1,
+    2,
+    4,
+    3,
+    5,
+    6,
+    7
+  ],
+  "touchClouds": {
+    "sky": 27.26523,
+    "paving": 0,
+    "sameAfterRedraw": 0,
+    "loop": 0,
+    "boundaryStep": 0.0768,
+    "reflect": false
+  },
+  "touch": true,
+  "liveSky": {
+    "idle": true,
+    "pause": true,
+    "resume": true,
+    "comparisonStable": true
+  },
+  "offline": true
+}
