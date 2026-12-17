@@ -3,7 +3,7 @@ import {timePanel} from './time-panel.js'
 import {views,lessons,clamp,travel,controller,tourDuration,free} from './walk.js'
 
 const el=id=>document.getElementById(id)
-const canvas=el('view'), mask=el('before'), tray=el('inspect'), nav=el('chooser'), root=el('ui')
+const canvas=el('view'), tray=el('inspect'), nav=el('chooser'), root=el('ui')
 const two=x=>String(x).padStart(2,'0')
 const failure=msg=>{el('load').hidden=false;el('line').hidden=true;el('progressTitle').textContent=msg}
 const waitPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
@@ -11,7 +11,6 @@ async function start(){
  const render=await engine(canvas,v=>el('loaded').style.width=v*100+'%')
  const ctl=controller(render.cam),p=ctl.p
  const keys=new Set(),taps=new Set(),touches=new Map(),stick={x:0,y:0}
- const before=mask.getContext('2d',{alpha:false})
  const small=()=>innerWidth/innerHeight<.86
  let current=small()?7:0,playing=false,began=0,mode=0,split=50,dirty=true,previous=performance.now(),hideUI=true,rest=false
  // The initial reveal is one-shot. A deliberate H / clean still lets the
@@ -20,7 +19,8 @@ async function start(){
  const points=el('points')
  const params=new URLSearchParams(location.search)
  let skyTime=0,skyMark=0,lastPaint=0
- const still=params.has('inspect')&&params.has('still')
+ const inspect=location.protocol==='file:'&&params.has('inspect')
+ const still=inspect&&params.has('still')
  const times=timePanel(()=>{dirty=true},toast,()=>chooser(false))
  const weather=times.state
  if(still)weather.windTime=-1
@@ -35,16 +35,13 @@ async function start(){
   ctl.aim()
   render.weather(weather.hour,weather.windTime)
   weather.changed=false
-  if(mode){
-   if(mask.width!==canvas.width||mask.height!==canvas.height){mask.width=canvas.width;mask.height=canvas.height}
-   render.draw(mode)
-   before.drawImage(canvas,0,0)
-  }
-  render.draw(0)
+  // Use a single weather sample for both sides of a live comparison.
+  if(mode)render.draw(mode,0,split/100)
+  render.draw(0,mode?split/100:0)
   dirty=false;skyMark=skyTime;lastPaint=previous
  }
  function splitAt(x){
-  split=clamp(x,1,99)
+  split=clamp(x,1,99);dirty=true
   document.documentElement.style.setProperty('--split',split+'%')
   el('wipe').setAttribute('aria-valuenow',Math.round(split))
   el('leftTag').style.visibility=split*innerWidth/100<156?'hidden':''
@@ -101,7 +98,7 @@ async function start(){
   el('compare').querySelector('use').setAttribute('href',mode?'#close':'#split')
   el('compare').setAttribute('aria-label',mode?'비교 닫기':'제작 비교')
   el('compare').title=mode?'비교 닫기 (B)':'제작 비교 (B)'
-  mask.hidden=tray.hidden=!mode
+  tray.hidden=!mode
   el('tip').hidden=true
   if(mode){
    showUI(true)
@@ -168,7 +165,7 @@ async function start(){
   else if(k==='KeyP'){compare(0);jump(current===9?10:9)}
   else if(k==='Space'){e.preventDefault();tour(!playing)}
   else if(k==='KeyB')compare(mode?0:1)
-  else if(['KeyK','KeyT','KeyY','KeyV'].includes(k)&&!mode)times.action(k)
+  else if(['KeyK','KeyT','KeyY','KeyV'].includes(k))times.action(k)
   else if(k==='KeyF')fullscreen()
   else if(k==='KeyH'&&!mode)showUI(hideUI)
   else if(k==='BracketLeft'&&mode)compare(mode===1?6:mode-1)
@@ -217,7 +214,7 @@ async function start(){
  canvas.addEventListener('webglcontextrestored',()=>location.reload())
  function tick(time){
   const elapsed=clamp((time-previous)/1000,0,.25),dt=Math.min(elapsed,.06);previous=time
-  if(!mode&&!document.hidden&&!still){
+  if(!document.hidden&&!still){
    times.step(elapsed)
    if(weather.clouds)setSky(skyTime+elapsed)
   }
@@ -237,8 +234,8 @@ async function start(){
    }
   }
   const due=time-lastPaint>=1000/(render.low?20:30)-.65
-  if(dirty||due&&weather.changed&&!mode)paint()
-  else if(due&&!mode&&skyMark!==skyTime){render.present();skyMark=skyTime;lastPaint=time}
+  if(dirty||due&&(weather.changed||mode&&skyMark!==skyTime))paint()
+  else if(due&&skyMark!==skyTime){render.present();skyMark=skyTime;lastPaint=time}
   requestAnimationFrame(tick)
  }
  const selected=Math.trunc(+params.get('view'))-1
@@ -246,11 +243,11 @@ async function start(){
  jump(current)
  if(!nav.hidden)chooser(false)
  const time=params.get('time')?.match(/^([01]\d|2[0-3]):([0-5]\d)$/)
- if(time){weather.hour=Number(time[1])+Number(time[2])/60;weather.running=false;times.update(true)}
+ if(time)times.seek(Number(time[1])+Number(time[2])/60)
  const pass=Number(params.get('compare'))
  if(Number.isInteger(pass)&&pass>=1&&pass<=lessons.length)compare(pass)
  if(params.has('clean'))showUI(false)
- if(params.has('inspect')&&location.protocol==='file:')window.demo={
+ if(inspect)window.demo={
   render,ctl,jump,compare,free,paint,travel,showUI,
   at(t){weather.windTime=t;setSky(t);at(t)},
   sky(t){setSky(t);render.present();skyMark=t},

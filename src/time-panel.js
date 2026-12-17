@@ -21,7 +21,8 @@ export function timePanel(change,toast,closeMenu){
   const night=h<5.1||h>18.91
   chip.querySelector('use').setAttribute('href',night?'#night-icon':h<7.46||h>=16.5?'#gold-icon':'#day-icon')
   if(panel.hidden)return
-  slider.value=m;slider.setAttribute('aria-valuetext',label)
+  if(!slider.matches(':active'))slider.value=m
+  slider.setAttribute('aria-valuetext',label)
   const hour=Math.floor(h)
   el('hourLabel').textContent=(hour<12?'오전 ':'오후 ')+(hour%12||12)+':'+label.slice(3)
   const slot=night?4:h<7?0:h<11?1:h<16.55?2:3
@@ -35,7 +36,8 @@ export function timePanel(change,toast,closeMenu){
   el('cloudRun').setAttribute('aria-pressed',String(state.clouds))
  }
  function seek(hour){
-  state.hour=hourOf(hour);update(true);change()
+  state.hour=hourOf(hour);state.running=true
+  update(true);change()
  }
  function action(code){
   if(code==='KeyT'){
@@ -53,11 +55,11 @@ export function timePanel(change,toast,closeMenu){
  run.onclick=()=>action('KeyY')
  el('breeze').onclick=()=>action('KeyV')
  el('cloudRun').onclick=()=>action('KeyK')
- slider.oninput=()=>{state.running=false;seek(+slider.value/60)}
+ slider.oninput=()=>seek(+slider.value/60)
  panel.onkeydown=e=>{
   if(e.code==='Space'||e.code.startsWith('Arrow')||e.code==='Home'||e.code==='End')e.stopPropagation()
  }
- for(const b of periods)b.onclick=()=>{state.running=false;seek(+b.dataset.hour)}
+ for(const b of periods)b.onclick=()=>seek(+b.dataset.hour)
  for(const b of speeds)b.onclick=()=>{state.period=+b.dataset.cycle;state.running=true;update(true)}
  document.addEventListener('pointerdown',e=>{
   if(!panel.hidden&&!panel.contains(e.target)&&!chip.contains(e.target))toggle()
@@ -67,5 +69,5 @@ export function timePanel(change,toast,closeMenu){
   if(state.wind)state.windTime=(state.windTime+dt)%24
   if(state.wind||state.running)state.changed=true
  }
- return {state,step,action,toggle,update,get opened(){return !panel.hidden}}
+ return {state,step,seek,action,toggle,update,get opened(){return !panel.hidden}}
 }

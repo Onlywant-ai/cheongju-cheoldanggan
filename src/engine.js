@@ -174,7 +174,7 @@ export async function engine(canvas,progress){
    rebake=true
   }
  }
- function draw(mode=0){
+ function draw(mode=0,from=0,to=1){
   if(hidden!==(mode===4)){
    hidden=mode===4;detail.forEach(o=>o.visible=!hidden);rebake=true
   }
@@ -184,14 +184,24 @@ export async function engine(canvas,progress){
   viewRay.copy(cam.matrixWorld).setPosition(0,0,0).multiply(cam.projectionMatrixInverse)
   gl.setRenderTarget(plate);gl.render(scene,cam)
   if(pass.film.value&&day.values.light.w>.001)halo.refresh()
-  present()
+  present(from,to)
  }
  function clouds(seconds){
   const t=seconds%96
   flow.set(t,t-96,T.MathUtils.smoothstep(t,22,74))
  }
- function present(){
-  gl.setRenderTarget(null);gl.render(screen,flat)
+ function present(from=0,to=1){
+  gl.setRenderTarget(null)
+  // Restrict just the final composite, so shadows and bloom sample the full
+  // frame and the two views meet on the same pixel without a canvas readback.
+  const split=from>0||to<1
+  if(split){
+   const x=Math.round(w*from)
+   gl.setScissor(x,0,Math.round(w*to)-x,h)
+   gl.setScissorTest(true)
+  }
+  gl.render(screen,flat)
+  if(split)gl.setScissorTest(false)
  }
  resize()
  return {cam,gl,scene,draw,present,weather,clouds,resize,low,wind,info:{reflect,hdr,samples,size,

@@ -9,7 +9,7 @@
   <a href="https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=1&amp;time=23:15"><img src="docs/plaza-night.jpg" alt="밤의 철당간 광장 · 밤 11시 15분에 걷기" width="49%"></a>
 </p>
 
-**왼쪽은 오후 2시, 오른쪽은 밤 11시 15분입니다.** 사진을 누르면 그 시각의 광장에서 직접 걸을 수 있습니다. 같은 자리에서 바라보면 낮에는 난간 그림자가, 밤에는 카페의 불빛이 돌판 위에 길게 남습니다.
+**왼쪽은 오후 2시, 오른쪽은 밤 11시 15분입니다.** 사진을 누르면 그 시각부터 시간이 흐릅니다. 같은 자리에서 바라보면 낮에는 난간 그림자가, 밤에는 카페의 불빛이 돌판 위에 길게 남습니다.
 
 맨 위 **광장 걷기**로 들어가면 오후 2시부터 시간이 흐릅니다. 처음에는 풍경만 보입니다. `W`를 누르면 첫걸음과 함께 조작 화면이 나타납니다. 휴대폰에서는 화면을 한 번 누르세요.
 
@@ -56,13 +56,13 @@
 | 처음 위치로 돌아가기 | `R` | 시점 01 또는 08 선택 |
 | 전체 화면 | `F` | 지원하는 브라우저에서 오른쪽 위 전체 화면 아이콘 |
 
-`Esc`는 열린 메뉴나 비교 화면을 닫고 자동 산책을 멈출 때 씁니다. `R`을 누르면 시각은 그대로 두고 카메라만 출발점으로 돌아갑니다. 해가 진 뒤에 눌러 보면 처음 섰던 곳의 야경을 볼 수 있습니다.
+`Esc`는 열린 메뉴나 비교 화면을 닫고 자동 산책을 멈출 때 씁니다. `R`을 누르면 시간은 계속 흐르고 카메라만 출발점으로 돌아갑니다. 해가 진 뒤에 눌러 보면 처음 섰던 곳의 야경을 볼 수 있습니다.
 
 ### 같은 자리에서 보내는 하루
 
 [오전 9시의 난간](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=2&time=09:00)과 [오후 3시의 난간](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=2&time=15:00)을 번갈아 열어 보세요. 오전에는 두 돌기둥에 잎 그림자가 어른거립니다. 오후에는 오른쪽 기둥이 환해지고 왼쪽 난간이 짙은 그늘에 들어갑니다. 카메라를 옮기지 않아도 어느 쪽에 해가 있는지 짐작할 수 있습니다.
 
-오른쪽 위 시계에서 **새벽 · 아침 · 한낮 · 노을 · 밤**을 고르거나 눈금을 움직이면 그 시각에 멈춥니다. 이 글에서 시각을 지정해 둔 링크도 마찬가지입니다. `Y`를 누르면 그 자리에서 시간이 다시 흐릅니다. 하루 길이는 **30초, 2분, 10분** 중에서 고를 수 있습니다.
+오른쪽 위 시계에서 **새벽 · 아침 · 한낮 · 노을 · 밤**을 고르거나 눈금을 움직이면 선택한 시각부터 바로 시간이 흐릅니다. 사진과 본문 링크에서도 마찬가지입니다. 하루 길이는 **30초, 2분, 10분** 중에서 고를 수 있습니다. 특정 순간을 자세히 보고 싶을 때는 시계의 **시간 멈춤**이나 `Y`를 누르세요.
 
 시간을 멈춰도 은행잎과 구름은 계속 움직입니다. [12 · 해와 달](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=12&time=23:15)에서 철당간 끝 바로 위에 달이 있을 때 `K`를 눌러 구름을 멈춰 보세요. 이번에는 `V`를 눌러 바람까지 멈춥니다. 하나씩 다시 켜면 가까운 가지와 먼 하늘이 서로 다른 속도로 움직이는 게 보입니다.
 
@@ -71,7 +71,7 @@
 | 작품 | 촬영 방식 |
 | --- | --- |
 | [**광장의 하루**](https://onlywant-ai.github.io/cheongju-cheoldanggan/media/day.mp4) | **24초 · 1080 × 1920 · 60fps**. 웹 장면에서 오후 2시부터 다음 날 오후 2시까지 한 시간을 1초에 담았습니다. 조작 표시와 소리가 없는 세로 영상입니다. |
-| [**4K 전경**](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.0/Cheoldanggan-4K.png) | **3840 × 2160 · PNG**. 맨 위 왼쪽 사진의 원본입니다. Blender에서 오후 2시의 철당간과 너희문고가 있는 상가를 한 프레임에 담았습니다. |
+| [**4K 전경**](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan-4K.png) | **3840 × 2160 · PNG**. 맨 위 왼쪽 사진의 원본입니다. Blender에서 오후 2시의 철당간과 너희문고가 있는 상가를 한 프레임에 담았습니다. |
 
 영상의 4초 지점은 저녁 6시, 10초는 자정, 16초는 다음 날 아침 6시입니다. 끝에서 처음으로 돌아갈 때 잎과 구름도 제자리로 이어지게 했습니다. [촬영 코드](tools/film.mjs)에서 매 프레임 해의 시각과 바람, 구름의 움직임을 각각 지정합니다.
 
@@ -95,7 +95,7 @@
 
 ## 한 장면에서 비교하는 여섯 가지
 
-아래에서 항목을 누르면 **직접 움직일 수 있는 경계선**이 열립니다. 왼쪽은 표에 적은 비교 조건, 오른쪽은 완성 장면입니다. 경계선을 난간이나 돌기둥 위에 걸쳐 놓고 천천히 좌우로 밀어 보세요. 두 화면의 카메라와 시간이 같고 바람과 구름도 잠시 멈춥니다.
+아래에서 항목을 누르면 **직접 움직일 수 있는 경계선**이 열립니다. 왼쪽은 표에 적은 비교 조건, 오른쪽은 완성 장면입니다. 경계선을 난간이나 돌기둥 위에 걸쳐 놓고 천천히 좌우로 밀어 보세요. 경계선 양쪽에서 시간은 함께 흐릅니다. 해와 그림자의 방향, 잎이 흔들리는 순간과 구름의 위치까지 맞춰서 같은 조건에서 효과 하나를 비교할 수 있습니다. 비교 중에도 오른쪽 위 시계로 시간대를 바꾸거나 `Y`로 시간을 멈출 수 있습니다.
 
 | 비교 열기 | 왼쪽의 조건 | 경계선을 놓아 볼 곳 |
 | --- | --- | --- |
@@ -156,7 +156,7 @@
 
 야경을 처음 만들었을 때는 앞쪽에 등기구가 없는데도 돌기둥 정면이 밝았습니다. 난간 안쪽에 앞뒤로 두 대씩 투광등을 놓고, 한 대에 달린 렌즈 두 개의 방향을 각각 지주 쪽으로 맞췄습니다.
 
-[밤의 안내판](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=4&time=23:15) 너머로 시선을 내리면 광장 바닥보다 낮은 곳에 등이 보입니다. 그 자리에서 `1`을 누르면 같은 시각의 전경으로 돌아갑니다. 돌기둥을 타고 올라가는 불빛과 은행나무 아래에서 잎을 밝히는 불빛이 어디서 시작되는지 찾아보세요.
+[밤의 안내판](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=4&time=23:15) 너머로 시선을 내리면 광장 바닥보다 낮은 곳에 등이 보입니다. 이어서 `1`을 누르면 같은 밤의 광장 전체를 볼 수 있습니다. 돌기둥을 타고 올라가는 불빛과 은행나무 아래에서 잎을 밝히는 불빛이 어디서 시작되는지 찾아보세요.
 
 [조명 위치와 방향](source/lamps.json) · [등기구 검사](tools/fixture_check.py) · [낮과 밤의 실행 점검 결과](docs/weather.json)
 
@@ -188,13 +188,13 @@ Blender에서는 철당간, 가로수, 건물과 조명을 한 공간에 배치�
 
 ### 원하는 장소와 시각을 공유하려면
 
-[너희문고 앞, 오후 5시 54분](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=16&time=17:54)의 주소 끝은 `?view=16&time=17:54`입니다. `view`는 하단 목록의 번호이고 `time`은 24시간제 시각입니다. 시각을 빼고 [`?view=16`](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=16)만 쓰면 서점 앞에서 오후 2시부터 시간이 흐릅니다.
+[너희문고 앞, 오후 5시 54분](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=16&time=17:54)의 주소 끝은 `?view=16&time=17:54`입니다. `view`는 하단 목록의 번호이고 `time`은 24시간제로 적은 시작 시각입니다. 시각을 빼고 [`?view=16`](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=16)만 쓰면 서점 앞에서 오후 2시부터 시간이 흐릅니다.
 
 [`?view=2&time=09:00&compare=1`](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=2&time=09:00&compare=1)처럼 `compare`를 더하면 오전 9시의 난간에서 첫 번째 비교인 그림자가 열립니다. 번호는 위의 여섯 가지 비교 순서와 같습니다. [주소를 읽는 부분](src/main.js)에서 시작 위치와 시간을 정합니다.
 
 ## Blender에서 낮과 밤 열어 보기
 
-[편집용 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.0/Cheoldanggan.blend)을 열면 두 장면이 있습니다. Blender 4.5 LTS에서 만들었고, 사용한 표면 이미지도 파일 안에 넣었습니다.
+[편집용 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan.blend)을 열면 두 장면이 있습니다. Blender 4.5 LTS에서 만들었고, 사용한 표면 이미지도 파일 안에 넣었습니다.
 
 - **01 · 철당간 산책**에는 광장 모형과 산책 카메라가 있습니다. 초당 30프레임으로 630프레임, 21초 분량입니다.
 - **02 · 바람과 하루**에는 나뭇가지와 풀잎의 움직임, 해와 달, 시간에 따라 켜지고 꺼지는 조명이 있습니다. 3,600프레임 동안 하루가 흐릅니다.
@@ -216,8 +216,8 @@ Blender에서는 철당간, 가로수, 건물과 조명을 한 공간에 배치�
 ### 필요한 파일 고르기
 
 - **바로 걸어 보고 싶다면** [웹에서 실행](https://onlywant-ai.github.io/cheongju-cheoldanggan/)하세요. Chrome이나 Edge에서 그래픽 가속과 WebGL 2를 사용할 수 있어야 합니다.
-- **인터넷 없이 걷고 싶다면** [Cheoldanggan.html](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.0/Cheoldanggan.html) 하나를 내려받아 브라우저로 여세요. 광장 데이터와 실행 코드가 파일 안에 모두 들어 있습니다.
-- **모형과 코드까지 살펴보려면** [전체 프로젝트 ZIP](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.0/Cheoldanggan-Kit.zip)을 풀고 `outputs` 폴더에서 시작하세요. 실행용 HTML과 편집용 Blender 원본이 나란히 있습니다. [릴리스 검증값](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.0/SHA256SUMS.txt)에서 파일별 SHA-256을 확인할 수 있습니다.
+- **인터넷 없이 걷고 싶다면** [Cheoldanggan.html](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan.html) 하나를 내려받아 브라우저로 여세요. 광장 데이터와 실행 코드가 파일 안에 모두 들어 있습니다.
+- **모형과 코드까지 살펴보려면** [전체 프로젝트 ZIP](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan-Kit.zip)을 풀고 `outputs` 폴더에서 시작하세요. 실행용 HTML과 편집용 Blender 원본이 나란히 있습니다. [릴리스 검증값](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/SHA256SUMS.txt)에서 파일별 SHA-256을 확인할 수 있습니다.
 
 ### 웹 화면과 카메라 바꾸기
 

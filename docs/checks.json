@@ -113,7 +113,7 @@
     "idle": true,
     "pause": true,
     "resume": true,
-    "comparisonStable": true
+    "comparisonLive": true
   },
   "offline": true
 }

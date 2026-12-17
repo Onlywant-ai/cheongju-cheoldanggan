@@ -2,10 +2,10 @@
   "metrics": {
     "leaves": {
       "mean": 18.6859,
-      "percent": 38.691
+      "percent": 38.692
     },
     "ginkgoShadow": {
-      "mean": 3.104,
+      "mean": 3.1039,
       "percent": 13.119
     },
     "planted": {
@@ -61,5 +61,6 @@
   },
   "clock": true,
   "controls": true,
-  "compareFreeze": true
+  "liveComparison": true,
+  "seekAndPlay": true
 }

@@ -24,7 +24,9 @@ try{
   ['start','',1280,720],['moon','?view=12&time=23:15',1280,720],['compare','?view=2&compare=1',1280,720],['touch','',390,844],
   ['pines','?view=13&time=13:45',1440,900],['maples','?view=14&time=09:00',1440,900],
   ['juniper','?view=15&time=09:35',1440,900],['touch-tree','?view=15&time=09:35',390,844],
-  ['books','?view=16&time=17:54',1536,864],['touch-books','?view=16&time=17:54',390,844]
+  ['books','?view=16&time=17:54',1536,864],['touch-books','?view=16&time=17:54',390,844],
+  ['day-photo','?view=1&time=14:00',1280,720],['night-photo','?view=1&time=23:15',1280,720],
+  ['touch-compare','?view=2&time=09:00&compare=1',390,844],['midnight','?view=1&time=23:59',960,540]
  ]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:label.startsWith('touch')})
   const errors=[],loaded=new Set(),start=Date.now()
@@ -35,27 +37,42 @@ try{
    loaded.add(p.pathname)
   })
   page.on('console',m=>{if(m.type()==='error'||m.text().includes('GL_INVALID'))errors.push(m.text().slice(0,220))})
+  // Record the first rendered minute before the live clock ticks on a slow device.
+  await page.addInitScript(()=>{
+   const watch=new MutationObserver(()=>{
+    if(document.body?.dataset.ready!=='1')return
+    window.firstMinute=document.querySelector('#sunclock time').textContent
+    watch.disconnect()
+   })
+   watch.observe(document,{subtree:true,attributes:true,attributeFilter:['data-ready']})
+  })
   const request=await page.goto(home+query,{timeout:90000,waitUntil:'domcontentloaded'})
   assert.equal(request.status(),200)
   await page.waitForFunction(()=>document.body.dataset.ready==='1'||document.querySelector('#line').hidden,null,{timeout:90000})
   assert.equal(await page.locator('body').getAttribute('data-ready'),'1',await page.locator('#progressTitle').textContent())
   for(const [path] of allow)assert(loaded.has('/'+name+'/'+path),path)
   const location=await page.locator('#locationName').textContent()
-  const time=await page.locator('#sunclock time').textContent()
+  const time=await page.evaluate(()=>window.firstMinute)
+  assert.equal(time,new URLSearchParams(query).get('time')||'14:00')
+  const assertPlaying=async()=>{
+   const minute=await page.locator('#sunclock time').textContent()
+   assert(!await page.locator('#sunclock').evaluate(el=>el.classList.contains('paused')))
+   await page.waitForFunction(t=>document.querySelector('#sunclock time').textContent!==t,minute,{timeout:5000})
+  }
   console.log(label,location,time,'ready',Date.now()-start,'ms','resources',loaded.size)
   if(label.endsWith('books'))assert.deepEqual([location,time],['너희문고 앞','17:54'])
   if(label==='moon'){assert.equal(location,'해와 달');assert.equal(time,'23:15')}
   const tree={pines:['돌담 너머 소나무','13:45'],maples:['단풍나무 벤치','09:00'],juniper:['가게 앞 향나무','09:35'],'touch-tree':['가게 앞 향나무','09:35']}[label]
   if(tree)assert.deepEqual([location,time],tree)
   const ui=page.locator('#ui')
-  if(label==='compare')assert(await page.locator('#inspect').isVisible())
-  else assert(await ui.isHidden(),'the first frame must show only the plaza')
-  if(label==='start'||label==='touch'){
-   assert(time.startsWith('14:')&&!(await page.locator('#sunclock').evaluate(el=>el.classList.contains('paused'))))
-   await page.mouse.move(120,100)
-   await page.waitForFunction(t=>document.querySelector('time').textContent!==t,time,{timeout:5000})
-   assert(await ui.isHidden())
-  }
+  if(label.endsWith('compare')){
+   assert(await page.locator('#inspect').isVisible())
+   assert(await page.locator('#sunclock').isVisible())
+  }else assert(await ui.isHidden(),'the first frame must show only the plaza')
+  await page.mouse.move(120,100)
+  await assertPlaying()
+  if(label==='midnight')assert((await page.locator('#sunclock time').textContent()).startsWith('00:'))
+  if(!label.endsWith('compare'))assert(await ui.isHidden())
   await page.screenshot({path:folder+'/'+label+'.jpg',quality:93})
   if(label==='start'||label==='touch'){
    const click=sel=>label==='touch'?page.locator(sel).tap():page.locator(sel).click()
@@ -71,9 +88,17 @@ try{
    assert.equal(await page.locator('#locationName').textContent(),'너희문고 앞')
    await click('#sunclock');await click('[data-hour="23.25"]')
    await click('#skyView')
-   assert.equal(await page.locator('#sunclock time').textContent(),'23:15')
+   assert((await page.locator('#sunclock time').textContent()).startsWith('23:'))
+   await assertPlaying()
    assert.equal(await page.locator('#locationName').textContent(),'해와 달')
-   await click('#compare');assert(await page.locator('#inspect').isVisible());await click('#compare')
+   await click('#compare');assert(await page.locator('#inspect').isVisible())
+   await assertPlaying()
+   await click('#modes button:nth-child(5)');await click('#best')
+   await assertPlaying()
+   await click('#sunclock');await click('[data-hour="9"]')
+   await assertPlaying()
+   await click('#sunclock');await click('#compare')
+   await assertPlaying()
    await page.keyboard.press('p');assert.equal(await page.locator('#locationName').textContent(),'벤치 옆 화단')
   }
   if(label==='moon'){
@@ -81,7 +106,7 @@ try{
    await page.waitForFunction(()=>document.getElementById('locationName').textContent==='자유 산책',null,{timeout:4500})
    await page.keyboard.up('w')
    assert(await ui.isVisible())
-   assert.equal(await page.locator('time').textContent(),'23:15')
+   await assertPlaying()
   }
   assert.deepEqual(errors,[])
   await page.close()

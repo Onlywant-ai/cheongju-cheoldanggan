@@ -125,13 +125,19 @@ try{
    const c=document.createElement('canvas');c.width=960;c.height=540
    const ctx=c.getContext('2d',{alpha:false,willReadFrequently:true})
    function frame(k){
-    demo.render.draw(k);ctx.drawImage(document.getElementById('view'),0,0,c.width,c.height)
+    if(k===null)demo.paint()
+    else demo.render.draw(k)
+    ctx.drawImage(document.getElementById('view'),0,0,c.width,c.height)
     return [ctx.getImageData(0,0,c.width,c.height).data,c.toDataURL('image/jpeg',.919).split(',')[1]]
    }
-   const [a,L]=frame(i),[b,R]=frame(0)
+   const [a,L]=frame(i),[b,R]=frame(0),[pair]=frame(null)
+   const edge=Math.round(c.width*demo.state.split/100)
    let d=0,lit=0,above=0
    for(let j=0;j<a.length;j+=4){
     let delta=(Math.abs(a[j]-b[j])+Math.abs(a[j+1]-b[j+1])+Math.abs(a[j+2]-b[j+2]))/3
+    const x=(j/4)%c.width,expected=x<edge?a:b
+    if(Math.abs(x-edge)>1&&[0,1,2].some(k=>Math.abs(pair[j+k]-expected[j+k])>2))
+     throw Error('Split differs from reference at '+x+', mode '+i)
     d+=delta;if(delta>10)above++;lit+=b[j+1]
    }
    return [L,R,+(d*4/a.length).toFixed(3),+(above*400/a.length).toFixed(3),+(lit*4/a.length).toFixed(3)]

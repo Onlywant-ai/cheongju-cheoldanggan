@@ -1,6 +1,6 @@
 {
   "name": "cheongju-iron-flagpole",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "오후 두 시, 청주 용두사지 철당간 앞에서 시작하는 3D 산책",
   "type": "module",
   "private": true,

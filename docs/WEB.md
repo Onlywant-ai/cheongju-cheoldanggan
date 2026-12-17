@@ -47,7 +47,7 @@ python -m http.server 8000 --bind 127.0.0.1
 3. **조명 계산을 나눕니다.** 네 종류의 간접광은 0.5m 간격의 93,879개 지점에서 미리 계산합니다. [해와 달](../src/day.js)이 움직일 때는 현재 시각에 가까운 빛을 섞습니다. 움직이는 그림자와 [바람](../src/wind.glsl)은 매 프레임 처리합니다.
 4. **잎을 여러 번 그립니다.** [나무 생성 코드](../tools/treeline.py)에서 가지의 끝까지 잔가지를 만들고 거기에 잎을 붙였습니다. 웹에서는 단풍잎, 넓은 잎, 바늘잎의 접힌 모양을 여러 위치에서 재사용합니다. [모형 압축 코드](../tools/pack_geo.py)는 편집해서 형태가 달라진 잎을 일반 메시로 저장할 수 있습니다. [렌더링 코드](../src/engine.js)는 그림자에도 같은 변형을 적용합니다.
 
-카메라와 화면만 고치면 다시 `npm.cmd run build`를 실행합니다. 나무를 옮기거나 건물 모형을 바꾸면 [같은 버전의 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.0/Cheoldanggan.blend)을 받아 `outputs/Cheoldanggan.blend`로 편집하고 저장한 뒤 `npm.cmd run rebuild`를 실행합니다. Blender 4.5, Python 3.11 이상과 NumPy·OpenCV, FFmpeg와 OpenMP를 지원하는 C++ 컴파일러가 필요합니다. 처음부터 새 공간을 만들 때는 추출기의 물체 분류, 조명, 보행 범위와 카메라까지 그 공간에 맞춰 바꿔야 합니다.
+카메라와 화면만 고치면 다시 `npm.cmd run build`를 실행합니다. 나무를 옮기거나 건물 모형을 바꾸면 [같은 버전의 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan.blend)을 받아 `outputs/Cheoldanggan.blend`로 편집하고 저장한 뒤 `npm.cmd run rebuild`를 실행합니다. Blender 4.5, Python 3.11 이상과 NumPy·OpenCV, FFmpeg와 OpenMP를 지원하는 C++ 컴파일러가 필요합니다. 처음부터 새 공간을 만들 때는 추출기의 물체 분류, 조명, 보행 범위와 카메라까지 그 공간에 맞춰 바꿔야 합니다.
 
 ### 내려받은 Blender 파일에서 다시 만들기
 
@@ -88,7 +88,7 @@ node tools/check-pages.mjs public
 
 ## 5. 장면을 링크로 공유하기
 
-[주소를 처리하는 코드](../src/main.js)에서 `view`는 시점 번호, `time`은 24시간제 시각, `compare`는 비교 항목 번호입니다. `time`을 지정하면 선택한 시각에 해가 멈춰 있습니다. `Y`로 시간을 다시 흐르게 할 수 있습니다.
+[주소를 처리하는 코드](../src/main.js)에서 `view`는 시점 번호, `time`은 24시간제 시각, `compare`는 비교 항목 번호입니다. `time`을 지정하면 그 시각부터 시간이 흐릅니다. 지정하지 않으면 오후 2시에 시작합니다. 제작 비교에서도 시계가 계속 움직입니다. 시계에서 새 시간대를 고르면 그 시각부터 재생되고, `Y`로 시간을 멈추거나 다시 재생할 수 있습니다.
 
 - [가게 앞 향나무, 오전 9시 35분](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=15&time=09:35)
 - [난간의 그림자 비교](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=2&compare=1)

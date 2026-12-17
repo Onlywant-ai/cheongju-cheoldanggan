@@ -82,8 +82,11 @@ export async function checkLiveSky(plain){
   await Promise.allSettled(animations.map(a=>a.finished))
   await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
  })
- const left=await sky()
- await plain.waitForTimeout(260);assert((await sky()).equals(left),'comparison changed')
+ const both=async()=>Promise.all([sky(),plain.screenshot({clip:{x:720,y:48,width:270,height:116}})])
+ const [left,right]=await both()
+ await plain.waitForTimeout(400)
+ const [nextLeft,nextRight]=await both()
+ assert(!left.equals(nextLeft)&&!right.equals(nextRight),'both halves of the comparison must keep moving')
  await plain.keyboard.press('Escape')
- return {idle:true,pause:true,resume:true,comparisonStable:true}
+ return {idle:true,pause:true,resume:true,comparisonLive:true}
 }
