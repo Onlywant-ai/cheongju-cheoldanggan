@@ -38,7 +38,7 @@
 .arrival-place span{font-size:.76em}
 #load h1{display:flex;align-items:flex-start;gap:.14em;margin:.31em 0 .46em;font-size:min(6.5vw,12vh,144px)}
 .arrival-title,.chop,.drift svg,.arrival-status svg{fill:currentColor;stroke:none}
-.arrival-title{width:4.18em;height:1em}
+.arrival-title{width:auto;height:1em}
 .chop{margin-top:.03em;height:.38em;width:.38em;transform:rotate(3deg);color:#bd412b}
 .chop use{fill:#fff0ca}
 #arrivalTip{margin:0;white-space:pre-line;font-size:clamp(14px,1.19vw,22px);line-height:1.78;letter-spacing:.013em;word-break:keep-all;font-weight:430;color:var(--tip)}
@@ -52,8 +52,7 @@
 #line{height:2px;margin:clamp(8px,1.35vh,24px) 0;background:var(--track)}
 #loaded{position:relative;display:block;width:0;height:100%;background:linear-gradient(to right,var(--glint),var(--brass))}
 #loaded::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;transform:rotate(45deg);background:var(--brass)}
-.byline{font-size:clamp(11px,.86vw,15px);color:var(--small);line-height:1.45;font-weight:400}
-.byline div{display:flex;column-gap:1em;flex-wrap:wrap}
+.byline{display:flex;column-gap:1em;flex-wrap:wrap;font-size:clamp(11px,.86vw,15px);color:var(--small);line-height:1.45;font-weight:400}
 .byline a{white-space:nowrap;padding-block:2px}
 .byline a:hover{color:var(--brass);text-decoration:underline}
 .byline a:focus-visible,#retry:focus-visible{outline:2px solid var(--brass);outline-offset:1px}

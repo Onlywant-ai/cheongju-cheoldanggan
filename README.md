@@ -71,7 +71,7 @@
 | 작품 | 촬영 방식 |
 | --- | --- |
 | [**광장의 하루**](https://onlywant-ai.github.io/cheongju-cheoldanggan/media/day.mp4) | **24초 · 1080 × 1920 · 60fps**. 웹 장면에서 오후 2시부터 다음 날 오후 2시까지 한 시간을 1초에 담았습니다. 조작 표시와 소리가 없는 세로 영상입니다. |
-| [**4K 전경**](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan-4K.png) | **3840 × 2160 · PNG**. 맨 위 왼쪽 사진의 원본입니다. Blender에서 오후 2시의 철당간과 너희문고가 있는 상가를 한 프레임에 담았습니다. |
+| [**4K 전경**](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.1/Cheoldanggan-4K.png) | **3840 × 2160 · PNG**. 맨 위 왼쪽 사진의 원본입니다. Blender에서 오후 2시의 철당간과 너희문고가 있는 상가를 한 프레임에 담았습니다. |
 
 영상의 4초 지점은 저녁 6시, 10초는 자정, 16초는 다음 날 아침 6시입니다. 끝에서 처음으로 돌아갈 때 잎과 구름도 제자리로 이어지게 했습니다. [촬영 코드](tools/film.mjs)에서 매 프레임 해의 시각과 바람, 구름의 움직임을 각각 지정합니다.
 
@@ -201,7 +201,7 @@ Blender에서는 철당간, 가로수, 건물과 조명을 한 공간에 배치�
 
 ## Blender에서 낮과 밤 열어 보기
 
-[편집용 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan.blend)을 열면 두 장면이 있습니다. Blender 4.5 LTS에서 만들었고, 사용한 표면 이미지도 파일 안에 넣었습니다.
+[편집용 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.1/Cheoldanggan.blend)을 열면 두 장면이 있습니다. Blender 4.5 LTS에서 만들었고, 사용한 표면 이미지도 파일 안에 넣었습니다.
 
 - **01 · 철당간 산책**에는 광장 모형과 산책 카메라가 있습니다. 초당 30프레임으로 630프레임, 21초 분량입니다.
 - **02 · 바람과 하루**에는 나뭇가지와 풀잎의 움직임, 해와 달, 시간에 따라 켜지고 꺼지는 조명이 있습니다. 3,600프레임 동안 하루가 흐릅니다.
@@ -223,8 +223,8 @@ Blender에서는 철당간, 가로수, 건물과 조명을 한 공간에 배치�
 ### 필요한 파일 고르기
 
 - **바로 걸어 보고 싶다면** [웹에서 실행](https://onlywant-ai.github.io/cheongju-cheoldanggan/)하세요. Chrome이나 Edge에서 그래픽 가속과 WebGL 2를 사용할 수 있어야 합니다.
-- **인터넷 없이 걷고 싶다면** [Cheoldanggan.html](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan.html) 하나를 내려받아 브라우저로 여세요. 광장 데이터와 실행 코드가 파일 안에 모두 들어 있습니다.
-- **모형과 코드까지 살펴보려면** [전체 프로젝트 ZIP](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan-Kit.zip)을 풀고 `outputs` 폴더에서 시작하세요. 실행용 HTML과 편집용 Blender 원본이 나란히 있습니다. [릴리스 검증값](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/SHA256SUMS.txt)에서 파일별 SHA-256을 확인할 수 있습니다.
+- **인터넷 없이 걷고 싶다면** [Cheoldanggan.html](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.1/Cheoldanggan.html) 하나를 내려받아 브라우저로 여세요. 광장 데이터와 실행 코드가 파일 안에 모두 들어 있습니다.
+- **모형과 코드까지 살펴보려면** [전체 프로젝트 ZIP](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.1/Cheoldanggan-Kit.zip)을 풀고 `outputs` 폴더에서 시작하세요. 실행용 HTML과 편집용 Blender 원본이 나란히 있습니다. [릴리스 검증값](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.1/SHA256SUMS.txt)에서 파일별 SHA-256을 확인할 수 있습니다.
 
 ### 웹 화면과 카메라 바꾸기
 

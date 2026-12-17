@@ -82,6 +82,7 @@ async function start(){
  }
  function chooser(open){
   if(open&&times.opened)times.toggle()
+  el('pad').hidden=open
   nav.hidden=!open;el('location').setAttribute('aria-expanded',String(open))
   if(open)nav.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})
  }

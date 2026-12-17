@@ -39,7 +39,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | `assets/bounce.bin` | 아침의 간접광 |
 | `assets/sunpath.bin` | 한낮, 오후, 직사광이 없는 하늘의 간접광 |
 
-첫 HTML 안에는 로딩 화면의 서체 윤곽과 은행잎 모양, 배치 규칙, 시작 시각을 읽는 코드가 들어 있습니다. 06시부터 18시 전에는 기둥을 올려다본 사진을, 그 외에는 명문 사진을 엽니다. 웹은 선택한 한 장만 요청하고 오프라인 HTML은 두 장을 모두 내장합니다. 출처는 [사진별 원문](SOURCES.md)에서 확인할 수 있습니다.
+첫 HTML 안에는 로딩 화면의 서체 윤곽과 은행잎 모양, 배치 규칙, 시작 시각을 읽는 코드가 들어 있습니다. 06시부터 18시 전에는 기둥을 올려다본 사진을, 그 외에는 명문 사진을 엽니다. 웹은 선택한 한 장만 요청하고 오프라인 HTML은 두 장을 모두 내장합니다. 로딩 화면 아래에는 [사진 출처](SOURCES.md)를 표시합니다. 광장에 들어간 다음 화면 아래에서 장소 이름을 누르면 시점 목록 끝에 건물과 지도 자료의 출처가 나옵니다.
 
 [읽기 코드](../src/read.js)는 장면 파일 다섯 개를 동시에 요청합니다. 맨 처음에는 전체 파일 크기에 대한 수신 바이트 비율로, 그다음에는 모형과 표면을 읽은 비율로 막대를 움직입니다. 80%부터는 [렌더러](../src/engine.js)가 조명과 반사, 첫 장면을 준비합니다. 실제로 첫 장면을 그리면 100%가 됩니다. 운영체제에서 동작 줄이기를 선택하면 낙엽과 화면 전환 효과는 건너뜁니다.
 
@@ -52,7 +52,7 @@ python -m http.server 8000 --bind 127.0.0.1
 3. **조명 계산을 나눕니다.** 네 종류의 간접광은 0.5m 간격의 93,879개 지점에서 미리 계산합니다. [해와 달](../src/day.js)이 움직일 때는 현재 시각에 가까운 빛을 섞습니다. 움직이는 그림자와 [바람](../src/wind.glsl)은 매 프레임 처리합니다.
 4. **잎을 여러 번 그립니다.** [나무 생성 코드](../tools/treeline.py)에서 가지의 끝까지 잔가지를 만들고 거기에 잎을 붙였습니다. 웹에서는 단풍잎, 넓은 잎, 바늘잎의 접힌 모양을 여러 위치에서 재사용합니다. [모형 압축 코드](../tools/pack_geo.py)는 편집해서 형태가 달라진 잎을 일반 메시로 저장할 수 있습니다. [렌더링 코드](../src/engine.js)는 그림자에도 같은 변형을 적용합니다.
 
-카메라와 화면만 고치면 다시 `npm.cmd run build`를 실행합니다. 나무를 옮기거나 건물 모형을 바꾸면 [같은 버전의 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan.blend)을 받아 `outputs/Cheoldanggan.blend`로 편집하고 저장한 뒤 `npm.cmd run rebuild`를 실행합니다. Blender 4.5, Python 3.11 이상과 NumPy·OpenCV, FFmpeg와 OpenMP를 지원하는 C++ 컴파일러가 필요합니다. 처음부터 새 공간을 만들 때는 추출기의 물체 분류, 조명, 보행 범위와 카메라까지 그 공간에 맞춰 바꿔야 합니다.
+카메라와 화면만 고치면 다시 `npm.cmd run build`를 실행합니다. 나무를 옮기거나 건물 모형을 바꾸면 [같은 버전의 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.1/Cheoldanggan.blend)을 받아 `outputs/Cheoldanggan.blend`로 편집하고 저장한 뒤 `npm.cmd run rebuild`를 실행합니다. Blender 4.5, Python 3.11 이상과 NumPy·OpenCV, FFmpeg와 OpenMP를 지원하는 C++ 컴파일러가 필요합니다. 처음부터 새 공간을 만들 때는 추출기의 물체 분류, 조명, 보행 범위와 카메라까지 그 공간에 맞춰 바꿔야 합니다.
 
 ### 내려받은 Blender 파일에서 다시 만들기
 
