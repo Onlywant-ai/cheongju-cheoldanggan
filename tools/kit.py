@@ -29,6 +29,7 @@ docs/SOURCES.md
 docs/WEB.md
 docs/checks.json
 docs/day.json
+docs/plaza-night.jpg
 docs/plaza.jpg
 docs/weather.json
 index.html

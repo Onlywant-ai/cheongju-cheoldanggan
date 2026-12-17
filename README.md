@@ -4,7 +4,10 @@
 
 오후 2시, 비가 갠 성안길에서 시작합니다. 은행잎이 흔들리고 난간 그림자가 돌바닥을 가로지릅니다. 2분이 지나면 다시 오후 2시입니다.
 
-[![가을 오후의 철당간과 성안길. 누르면 광장으로 이동합니다.](docs/plaza.jpg)](https://onlywant-ai.github.io/cheongju-cheoldanggan/)
+<p align="center">
+  <a href="https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=1&amp;time=14:00"><img src="docs/plaza.jpg" alt="낮의 철당간 광장 · 오후 2시에 걷기" width="49%"></a>
+  <a href="https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=1&amp;time=23:15"><img src="docs/plaza-night.jpg" alt="밤의 철당간 광장 · 밤 11시 15분에 걷기" width="49%"></a>
+</p>
 
 ## 광장 둘러보기
 
