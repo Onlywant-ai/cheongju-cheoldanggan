@@ -32,16 +32,50 @@
  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.6"/><path d="m4 21 16-18" /></symbol>
 </svg>
 <canvas id="view" aria-label="용두사지 철당간 3D 광장. 키를 누르거나 화면을 터치하면 조작 메뉴가 나타납니다." tabindex="0"></canvas>
-<section id="load" aria-live="polite">
- <svg class="seal"><use href="#tower"/></svg>
- <h1>철당간 앞</h1>
- <p id="progressTitle">청주 용두사지의 가을 하루</p>
- <div id="line"><i id="loaded"></i></div>
- <footer class="byline">
-  <a href="https://www.data.go.kr/data/15083092/fileData.do" target="_blank" rel="noopener noreferrer">국토교통부 GIS건물통합정보 · 브이월드</a>
-  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
- </footer>
+<section id="load" aria-label="광장 입장">
+ <img id="arrivalArt" fetchpriority="high" alt="">
+ <svg class="symbols" aria-hidden="true">
+  <symbol id="ginkgo" viewBox="0 0 48 48">
+   <path d="M23 31Q20 27 9 26L3 22 4 20 2 18 5 13 7 12 7 10 12 6 14 7 16 4 21 3 24 16 26 4 30 3 33 6 35 5 40 8 39 10 43 12 45 17 44 18 46 21Q44 25 37 26Q30 27 25 31Q28 38 35 42L33 44Q25 39 23 31Z"/>
+   <path opacity=".23" fill="#fff" d="M24 31 21 4 17 5 15 9 18 9ZM24 29 31 5 35 7ZM24 30 8 11 5 14ZM25 30 41 12 44 17Z"/>
+  </symbol>
+ </svg>
+ <div class="drift" aria-hidden="true">
+  <svg><use href="#ginkgo"/></svg><svg><use href="#ginkgo"/></svg><svg><use href="#ginkgo"/></svg>
+  <svg><use href="#ginkgo"/></svg><svg><use href="#ginkgo"/></svg><svg><use href="#ginkgo"/></svg>
+ </div>
+ <div class="arrival-copy">
+  <div class="arrival-place">청주<span>·</span>용두사지</div>
+  <h1 aria-label="철당간 앞">
+   <!--TITLE-->
+   <svg class="chop" viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M3 2 18 1 24 2 43 1Q47 2 46 7L47 22 46 24 47 41Q47 47 43 46L27 47 26 46 6 47Q1 47 2 42L1 35 2 24 1 22 2 18 1 7Q1 3 3 2Z"/>
+    <use href="#ginkgo" x="4" y="5" width="40" height="40"/>
+   </svg>
+  </h1>
+  <p id="arrivalTip">아래에서 세 번째 철통에<br>철당간을 세운 해가 새겨져 있습니다.</p>
+ </div>
+ <div class="arrival-foot">
+  <div class="arrival-status">
+   <svg aria-hidden="true"><use href="#ginkgo"/></svg>
+   <span id="progressTitle" role="status">광장을 불러오는 중</span>
+   <span id="percent" aria-hidden="true">0%</span>
+   <button id="retry" hidden>다시 시도</button>
+  </div>
+  <div id="line" role="progressbar" aria-label="광장 준비" aria-valuenow="0"><i id="loaded"></i></div>
+  <footer class="byline">
+   <div>
+    <a id="photoCredit" href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=7011919&amp;ccbaKdcd=11&amp;ccbaAsno=0000410000000&amp;ccbaCtcd=33" target="_blank" rel="noopener noreferrer" title="국가유산청 2016년도 문화유산 디지털세트 3D-기록자원 DB구축 용역 · 청주 용두사지 철당간">사진 · 국가유산청 2016</a>
+    <a href="https://www.kogl.or.kr/info/license.do?lCode=1" target="_blank" rel="noopener noreferrer">공공누리 제1유형</a>
+   </div>
+   <div>
+    <a href="https://www.data.go.kr/data/15083092/fileData.do" target="_blank" rel="noopener noreferrer">국토교통부 GIS건물통합정보 · 브이월드</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+   </div>
+  </footer>
+ </div>
 </section>
+<script>/*ARRIVAL*/</script>
 <div id="ui" hidden>
  <header>
   <div class="name"><svg class="seal"><use href="#tower"/></svg><div><small>청주 &nbsp;·&nbsp; 용두사지</small><strong>철당간 앞</strong></div></div>
@@ -95,6 +129,10 @@
  <div id="tip" role="status" hidden></div>
 </div>
 <div id="track" hidden><div id="elapsed"></div></div>
+<!-- 국가유산청, 2016년도 문화유산 디지털세트 3D-기록자원 DB구축 용역, 청주 용두사지 철당간
+공공누리 제1유형. 원본을 화면에 맞게 일부 발췌하고 WebP로 압축했습니다.
+https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=7011919&ccbaKdcd=11&ccbaAsno=0000410000000&ccbaCtcd=33
+https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=7011899&ccbaKdcd=11&ccbaAsno=0000410000000&ccbaCtcd=33 -->
 <!-- THREE.JS
 /*THREE*/
 건물 윤곽 및 높이를 3D로 가공. 국토교통부 GIS건물통합정보 2026, 브이월드, https://www.data.go.kr/data/15083092/fileData.do

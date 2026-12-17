@@ -5,10 +5,43 @@ import {views,lessons,clamp,travel,controller,tourDuration,free} from './walk.js
 const el=id=>document.getElementById(id)
 const canvas=el('view'), tray=el('inspect'), nav=el('chooser'), root=el('ui')
 const two=x=>String(x).padStart(2,'0')
-const failure=msg=>{el('load').hidden=false;el('line').hidden=true;el('progressTitle').textContent=msg}
+const load=el('load'),bar=el('line'),status=el('progressTitle')
+let lastPercent=-1
+function progress(value){
+ const percent=Math.max(0,Math.min(100,Math.floor(100*value)))
+ if(percent<=lastPercent||bar.hidden)return
+ lastPercent=percent
+ el('percent').textContent=percent+'%'
+ bar.setAttribute('aria-valuenow',percent)
+ el('loaded').style.width=percent+'%'
+ const title=percent===100?'광장 준비 완료':percent>=94?'첫 장면을 그리는 중':
+  percent>=80?'빛과 그림자를 계산하는 중':
+  percent>=50||!el('files')?'광장과 나무를 배치하는 중':'광장을 불러오는 중'
+ if(status.textContent!==title)status.textContent=title
+ // The cube captures and first draw can compile shaders synchronously. Let the
+ // browser present this update before each pass, even on a cold shader cache.
+ if((percent===84||percent===94)&&!document.hidden)return new Promise(done=>requestAnimationFrame(()=>setTimeout(done,0)))
+}
+function failure(msg){
+ load.hidden=false;load.inert=false;load.classList.add('failed')
+ load.classList.remove('leaving')
+ bar.hidden=el('percent').hidden=true
+ el('retry').hidden=false;status.textContent=msg
+}
+function reveal(instant){
+ if(bar.hidden)return
+ load.inert=true
+ if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){load.hidden=true;return}
+ load.classList.add('leaving')
+ // Input and the clock are live from the first frame, including during the dissolve.
+ Promise.allSettled(load.getAnimations().map(a=>a.finished)).then(()=>{
+  if(load.inert)load.hidden=true
+ })
+}
 const waitPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
 async function start(){
- const render=await engine(canvas,v=>el('loaded').style.width=v*100+'%')
+ progress(.02)
+ const render=await engine(canvas,progress)
  const ctl=controller(render.cam),p=ctl.p
  const keys=new Set(),taps=new Set(),touches=new Map(),stick={x:0,y:0}
  const small=()=>innerWidth/innerHeight<.86
@@ -242,8 +275,7 @@ async function start(){
  if(selected>=0&&selected<views.length)current=selected
  jump(current)
  if(!nav.hidden)chooser(false)
- const time=params.get('time')?.match(/^([01]\d|2[0-3]):([0-5]\d)$/)
- if(time)times.seek(Number(time[1])+Number(time[2])/60)
+ times.seek(Number(load.dataset.hour))
  const pass=Number(params.get('compare'))
  if(Number.isInteger(pass)&&pass>=1&&pass<=lessons.length)compare(pass)
  if(params.has('clean'))showUI(false)
@@ -257,10 +289,17 @@ async function start(){
   view(v,m=0){jump(v);compare(m);showUI(false);paint()},
   get state(){return{...p,mode,playing,split,hidden:hideUI,skyTime,skyPaused:!weather.clouds,...weather}}
  }
- el('loaded').style.width='100%';paint()
+ paint();progress(1)
  await waitPaint()
- el('load').hidden=true;root.hidden=hideUI
+ if(bar.hidden)return
+ reveal(inspect);root.hidden=hideUI
  document.body.dataset.ready='1';previous=performance.now()
  requestAnimationFrame(tick)
 }
-start().catch(e=>{console.error(e);failure('광장을 불러오지 못했습니다. 그래픽 가속이 켜진 Chrome 또는 Edge에서 열어 주세요. '+e.message)})
+start().catch(e=>{
+ console.error(e)
+ const msg=/WebGL|graphics context/i.test(e.message)?'WebGL 2를 시작할 수 없습니다. 브라우저의 그래픽 가속을 확인해 주세요.':
+  location.protocol==='file:'&&el('files')?'오프라인에서는 Cheoldanggan.html을 열어 주세요.':
+  '광장을 불러오지 못했습니다. '+(el('files')?'인터넷 연결을 확인해 주세요.':'실행 파일을 다시 받아 주세요.')
+ failure(msg)
+})

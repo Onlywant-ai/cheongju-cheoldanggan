@@ -14,7 +14,18 @@
 - **건물 윤곽과 높이**는 국토교통부 GIS건물통합정보를 바탕으로 했습니다. 제작 기록상 [브이월드](https://www.vworld.kr/)의 충청북도 자료를 2026년 12월 9일 기준으로 사용했습니다. 출처를 표시하고, 광장 중심의 상대 좌표로 옮겨 건물 형태를 단순화했습니다. [공공데이터포털의 자료 안내](https://www.data.go.kr/data/15083092/fileData.do)와 [공공누리 제1유형](https://www.kogl.or.kr/info/licenseType1.do)을 참고하세요.
 - **도로와 공원**에는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 사용했습니다. 원자료의 이용 조건은 ODbL입니다. 장면의 바닥과 주변 경관에 맞춰 형태를 편집했습니다. [게임과 시뮬레이션의 표시 지침](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines#Computer_games_and_simulations)도 참고하세요.
 - 창호와 상점 내부, 소품은 기존 청주 작업에서 직접 모델링한 요소를 편집했습니다. 간판, 배너, 메뉴, 실내 안내의 상호와 광고는 이 장면을 위해 다시 만들었습니다. 주변 가게의 실제 입점 상태를 안내하지 않습니다.
-- 형태와 시점을 맞출 때 참고한 국가유산청·한국관광공사 등의 사진, 현장 사진과 지리정보 원본은 포함하지 않았습니다.
+- 모델링 과정에서 참고한 현장 사진과 지리정보 원본은 배포 대상에서 제외했습니다. 실행 화면에 별도로 쓰인 기록 사진은 아래 두 장입니다.
+
+## 로딩 화면의 기록 사진
+
+국가유산청에서 [공공누리 제1유형](https://www.kogl.or.kr/info/license.do?lCode=1)으로 개방한 **2016년도 문화유산 디지털세트 3D-기록자원 DB구축 용역** 중 청주 용두사지 철당간 사진 두 장을 이용했습니다. [국가유산포털](https://www.heritage.go.kr/)에서 각각의 원본과 이용 조건을 볼 수 있습니다.
+
+| 게임에서 쓰는 곳 | 국가유산청 원본 | 배포용 파일 |
+| --- | --- | --- |
+| 06시부터 18시 전까지 | [철당간과 지주를 올려다본 모습 · 7011919](https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=7011919&ccbaKdcd=11&ccbaAsno=0000410000000&ccbaCtcd=33) | [arrival-day.webp](../source/arrival-day.webp) · 4,000 × 6,000을 2,048 × 3,072로 축소 |
+| 18시부터 다음 날 06시 전까지 | [철통 표면에 새긴 용두사철당기 · 7011899](https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=7011899&ccbaKdcd=11&ccbaAsno=0000410000000&ccbaCtcd=33) | [arrival-night.webp](../source/arrival-night.webp) · 3,456 × 5,184에서 명문 부분 1,230 × 3,240을 발췌 |
+
+밤이라는 이름은 사진을 보여 주는 게임 속 시각을 가리킵니다. 명문 사진에는 화면에서 어두운 그라데이션을 겹쳤습니다. 사진을 재사용할 때는 제공 기관, 사업명과 원문 링크 등 출처 표시를 함께 유지해 주세요. 로딩 화면의 은행잎과 낙관은 직접 그린 SVG이며, 제목은 Noto Serif KR로 조판한 고정 글자 모양입니다.
 
 ## 나무 형태
 

@@ -32,13 +32,18 @@ python -m http.server 8000 --bind 127.0.0.1
 
 | 웹용 HTML이 요청하는 경로 | 쓰임 |
 |---|---|
+| `source/arrival-day.webp` 또는 `source/arrival-night.webp` | [시작 코드](../src/arrival.js)가 게임 시각을 읽어 먼저 요청하는 사진 한 장 |
 | `assets/city.bin` | 광장과 건물의 꼭짓점, 표면 방향, 재질 값, 잎의 위치와 방향 |
 | `assets/surfaces.bin` | 돌바닥과 주철, 상점 간판 등 표면 이미지 |
 | `source/cloud.hdr` | 움직이는 하늘과 반사에 쓰는 밝기 정보 |
 | `assets/bounce.bin` | 아침의 간접광 |
 | `assets/sunpath.bin` | 한낮, 오후, 직사광이 없는 하늘의 간접광 |
 
-[읽기 코드](../src/read.js)는 다섯 파일을 동시에 요청하고 받은 바이트 수로 진행률을 표시합니다. 파일을 바꿨을 때도 같은 이름을 쓰므로 주소 뒤에 SHA-256의 앞 12글자를 붙입니다. 데이터가 달라지면 요청 주소도 달라집니다. 웹 실행에 필요한 구성은 첫 HTML과 표에 나온 다섯 경로입니다. 저장소에 소스와 설명서, 예시 영상도 따로 두었습니다.
+첫 HTML 안에는 로딩 화면의 서체 윤곽과 은행잎 모양, 배치 규칙, 시작 시각을 읽는 코드가 들어 있습니다. 06시부터 18시 전에는 기둥을 올려다본 사진을, 그 외에는 명문 사진을 엽니다. 웹은 선택한 한 장만 요청하고 오프라인 HTML은 두 장을 모두 내장합니다. 출처는 [사진별 원문](SOURCES.md)에서 확인할 수 있습니다.
+
+[읽기 코드](../src/read.js)는 장면 파일 다섯 개를 동시에 요청합니다. 맨 처음에는 전체 파일 크기에 대한 수신 바이트 비율로, 그다음에는 모형과 표면을 읽은 비율로 막대를 움직입니다. 80%부터는 [렌더러](../src/engine.js)가 조명과 반사, 첫 장면을 준비합니다. 실제로 첫 장면을 그리면 100%가 됩니다. 운영체제에서 동작 줄이기를 선택하면 낙엽과 화면 전환 효과는 건너뜁니다.
+
+이미지와 장면 데이터 주소에는 각 파일의 SHA-256 앞 12글자를 붙입니다. 파일이 바뀌면 요청 주소가 바뀝니다. 사진을 받지 못해도 광장은 열리며, 장면 파일을 받지 못하면 같은 주소로 다시 시도할 수 있습니다.
 
 ## 3. 입체감을 만들고 걸을 수 있게 하기
 
@@ -47,7 +52,7 @@ python -m http.server 8000 --bind 127.0.0.1
 3. **조명 계산을 나눕니다.** 네 종류의 간접광은 0.5m 간격의 93,879개 지점에서 미리 계산합니다. [해와 달](../src/day.js)이 움직일 때는 현재 시각에 가까운 빛을 섞습니다. 움직이는 그림자와 [바람](../src/wind.glsl)은 매 프레임 처리합니다.
 4. **잎을 여러 번 그립니다.** [나무 생성 코드](../tools/treeline.py)에서 가지의 끝까지 잔가지를 만들고 거기에 잎을 붙였습니다. 웹에서는 단풍잎, 넓은 잎, 바늘잎의 접힌 모양을 여러 위치에서 재사용합니다. [모형 압축 코드](../tools/pack_geo.py)는 편집해서 형태가 달라진 잎을 일반 메시로 저장할 수 있습니다. [렌더링 코드](../src/engine.js)는 그림자에도 같은 변형을 적용합니다.
 
-카메라와 화면만 고치면 다시 `npm.cmd run build`를 실행합니다. 나무를 옮기거나 건물 모형을 바꾸면 [같은 버전의 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan.blend)을 받아 `outputs/Cheoldanggan.blend`로 편집하고 저장한 뒤 `npm.cmd run rebuild`를 실행합니다. Blender 4.5, Python 3.11 이상과 NumPy·OpenCV, FFmpeg와 OpenMP를 지원하는 C++ 컴파일러가 필요합니다. 처음부터 새 공간을 만들 때는 추출기의 물체 분류, 조명, 보행 범위와 카메라까지 그 공간에 맞춰 바꿔야 합니다.
+카메라와 화면만 고치면 다시 `npm.cmd run build`를 실행합니다. 나무를 옮기거나 건물 모형을 바꾸면 [같은 버전의 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan.blend)을 받아 `outputs/Cheoldanggan.blend`로 편집하고 저장한 뒤 `npm.cmd run rebuild`를 실행합니다. Blender 4.5, Python 3.11 이상과 NumPy·OpenCV, FFmpeg와 OpenMP를 지원하는 C++ 컴파일러가 필요합니다. 처음부터 새 공간을 만들 때는 추출기의 물체 분류, 조명, 보행 범위와 카메라까지 그 공간에 맞춰 바꿔야 합니다.
 
 ### 내려받은 Blender 파일에서 다시 만들기
 
@@ -73,7 +78,7 @@ npm.cmd run day
 철당간은 작업 중인 여러 프로젝트를 분리한 후 이 장면의 배포 파일과 소스만 독립 저장소에 넣었습니다. 현재 게시 위치는 `main` 브랜치의 루트입니다.
 
 1. 새 저장소에 넣을 파일을 별도 폴더에서 검토합니다. 공개 권한이 있는 자료인지, 개인 경로·토큰·임시 작업물이 빠져 있는지 확인합니다. 이 프로젝트의 [제외 목록](../.gitignore)과 [출처 기록](SOURCES.md)을 참고하세요.
-2. 웹용 파일을 빌드한 상태에서 루트에 `index.html`, `.nojekyll`을 두고 장면 데이터의 상대 경로를 유지합니다. 이미 연결된 저장소에서는 변경된 소스와 빌드 결과를 같은 커밋에 담아 푸시합니다. 새 저장소를 만들 때는 [GitHub CLI의 저장소 만들기 안내](https://cli.github.com/manual/gh_repo_create)를 참고하세요.
+2. 웹용 파일을 빌드한 상태에서 루트에 `index.html`, `.nojekyll`을 두고 사진 두 장과 장면 데이터의 상대 경로를 유지합니다. 이미 연결된 저장소에서는 변경된 소스와 빌드 결과를 같은 커밋에 담아 푸시합니다. 새 저장소를 만들 때는 [GitHub CLI의 저장소 만들기 안내](https://cli.github.com/manual/gh_repo_create)를 참고하세요.
 3. 저장소의 **Settings → Pages → Build and deployment**에서 **Deploy from a branch**를 고릅니다. 게시할 브랜치 **main**과 폴더 **/ (root)** 를 지정해 저장합니다. [GitHub의 게시 원본 설정](https://docs.github.com/ko/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 4. 배포가 완료되면 **Visit site**에서 주소를 확인합니다. 기본 프로젝트 주소의 예시는 `https://계정.github.io/저장소이름/`입니다. 다른 프로젝트에 이 점검기를 쓸 때는 [check-pages.mjs](../tools/check-pages.mjs)의 저장소 이름과 계정, 기대하는 장면 이름도 맞춥니다.
 5. 큰 편집 원본과 영상을 [GitHub 릴리스](https://docs.github.com/ko/repositories/releasing-projects-on-github/about-releases)에 따로 올립니다. 이전 결과와 비교할 수 있게 버전마다 파일과 SHA-256 목록을 보관합니다.
@@ -94,4 +99,4 @@ node tools/check-pages.mjs public
 - [난간의 그림자 비교](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=2&compare=1)
 - [화면 조작부를 숨긴 소나무](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=13&time=13:45&clean)
 
-공개 후 첫 화면만 뜨면 개발자 도구의 네트워크 탭에서 다섯 요청의 경로와 응답 상태를 먼저 봅니다. 프로젝트 주소에서 `/assets/`처럼 맨 앞에 슬래시를 쓰면 계정의 최상위 주소로 요청됩니다. 파일 이름의 대소문자가 맞는지, 수정한 코드와 웹용 HTML을 함께 올렸는지도 점검합니다.
+공개 후 첫 화면만 뜨면 개발자 도구의 네트워크 탭에서 사진 한 장과 장면 데이터 다섯 개의 경로와 응답 상태를 먼저 봅니다. 프로젝트 주소에서 `/assets/`처럼 맨 앞에 슬래시를 쓰면 계정의 최상위 주소로 요청됩니다. 파일 이름의 대소문자가 맞는지, 수정한 코드와 웹용 HTML을 함께 올렸는지도 점검합니다.

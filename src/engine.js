@@ -131,7 +131,7 @@ export async function engine(canvas,progress){
    if(m.layer==='detail')detail.push(shadow)
   }
  }
- progress(.84)
+ await progress(.84)
  const fixtures=uniforms(lampsAtNight(gl,casters,low))
  for(const ob of meshes)Object.assign(ob.material.uniforms,fixtures)
  // Leave clear sky at zero in both captures. The camera pass adds the
@@ -145,7 +145,7 @@ export async function engine(canvas,progress){
  }
  const night=captureAt(22),morning=captureAt(9)
  common.reflection.value=morning;common.evening.value=night;common.hasEnv.value=1
- progress(.94)
+ await progress(.94)
  const samples=gl.capabilities.maxSamples>=4&&!low&&hdr?4:0
  const plate=target(2,2,samples,hdr,reflect)
  const halo=bloom(gl,plate,hdr)

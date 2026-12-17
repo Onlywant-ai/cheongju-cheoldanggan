@@ -16,8 +16,8 @@ async function preload(progress){
  if(location.protocol==='file:')throw Error('오프라인에서는 Cheoldanggan.html을 열어 주세요.')
  const list=JSON.parse(manifest.textContent)
  const total=list.reduce((sum,[,,n])=>sum+n,0)
+ progress(.04)
  let done=0
- const label=document.getElementById('progressTitle')
  await Promise.all(list.map(async([id,url,size])=>{
   const response=await fetch(url,{credentials:'omit'})
   if(!response.ok)throw Error('장면 데이터 '+response.status)
@@ -29,12 +29,10 @@ async function preload(progress){
    buffer.set(chunk.value,offset)
    offset+=chunk.value.length;done+=chunk.value.length
    progress(.04+.46*done/total)
-   label.textContent='광장 불러오는 중 · '+Math.floor(done/1e6)+' / '+Math.ceil(total/1e6)+' MB'
   }
   if(offset!==size)throw Error('다운로드가 끝나지 않았습니다. 새로고침해 주세요.')
   downloads.set(id,buffer)
  }))
- label.textContent='청주 용두사지의 가을 하루'
 }
 function bytes(id){
  if(downloads.has(id)){

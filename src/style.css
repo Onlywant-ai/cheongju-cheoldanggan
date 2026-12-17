@@ -9,13 +9,7 @@ button:active{background:#ffffff3d}
 button:focus-visible,#wipe:focus-visible>div{outline:2px solid var(--gold);outline-offset:3px}
 svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
 .seal{height:48px;width:36px;stroke-width:1.54;color:var(--gold)}
-#load{display:grid;align-content:center;justify-items:center;background:radial-gradient(ellipse at 60% 18%,#284945,#142422 74%);z-index:5}
-#load .seal{width:64px;height:82px}
 h1,h2,.name strong{margin:0;font-family:"Noto Serif KR","Batang",serif;font-weight:680}
-h1{margin-top:16px;letter-spacing:1px;font-size:30px}
-#load p{color:#d2ded6;font-weight:400;max-width:420px;text-align:center;word-break:keep-all;padding:0 25px}
-#line{height:2px;border-radius:8px;background:#ffffff24;overflow:hidden;margin:10px;width:180px}
-#loaded{height:100%;background:var(--gold);width:4%;display:block;transition:width .32s}
 #view{outline:0;cursor:grab}
 #view:active{cursor:grabbing}
 #ui{pointer-events:none;z-index:1;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
@@ -128,11 +122,9 @@ kbd{border:1px solid #ffffff56;font:600 12px/1.55 Consolas,monospace;padding:2px
 /* Keep the original badge and dock. The compact eye replaces the keyboard hint on touch screens. */
 #hideTouch{display:none}
 #sunclock.paused time::after{content:"Ⅱ";font-size:.72em;margin-left:5px;color:var(--gold)}
-.byline,.credits{display:flex;align-items:center;justify-content:center;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:#ced4d0;font-weight:400}
-.byline{position:absolute;bottom:max(21px,env(safe-area-inset-bottom));inset-inline:16px}
+.credits{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#ced4d0;font-weight:400;font-size:11px;gap:0 10px;border-top:1px solid var(--sep);padding:8px 4px 1px;margin:8px 0 0;line-height:1.3}
 .byline a,.credits a{color:inherit;text-decoration:none;pointer-events:auto;padding-block:4px}
-.byline a:hover,.credits a:hover{text-decoration:underline;color:var(--gold)}
-.credits{font-size:11px;gap:0 10px;border-top:1px solid var(--sep);padding:8px 4px 1px;margin:8px 0 0;line-height:1.3}
+.credits a:hover{text-decoration:underline;color:var(--gold)}
 #chooser{overscroll-behavior:contain}
 @media(pointer:coarse),(max-width:730px){
  #hideTouch{display:inline-flex}
@@ -140,7 +132,6 @@ kbd{border:1px solid #ffffff56;font:600 12px/1.55 Consolas,monospace;padding:2px
 }
 #ui.comparing #hideTouch{display:none}
 @media(max-width:550px){
- .byline{flex-direction:column;gap:0}
  #location{white-space:normal;line-height:1.3}
 }
 @media(max-width:400px){
@@ -154,9 +145,4 @@ kbd{border:1px solid #ffffff56;font:600 12px/1.55 Consolas,monospace;padding:2px
 @media(max-height:480px){
  #chooser{max-height:calc(100dvh - 151px)}
  #pad{left:14px}
- .byline{bottom:8px}
-}
-@media(max-height:330px){
- #load .seal{height:42px}
- #load h1{margin-top:7px;font-size:24px}
 }

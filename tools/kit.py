@@ -36,13 +36,18 @@ index.html
 media/day.mp4
 package-lock.json
 package.json
+source/arrival-day.webp
+source/arrival-night.webp
 source/cloud.hdr
 source/epigraph.png
 source/guide.png
 source/joints.json
 source/lamps.json
 source/pines.json
+source/title.svg
 source/views.json
+src/arrival.css
+src/arrival.js
 src/autumn.js
 src/camera.glsl
 src/day.js
@@ -137,7 +142,7 @@ if __name__=='__main__':
   temp=W/'kit.zip'
   with ZipFile(temp,'w',allowZip64=True) as z:
    for f in items:
-    level=ZIP_STORED if f.suffix in {'.jpg','.png','.mp4','.zip','.blend','.bin'} else ZIP_DEFLATED
+    level=ZIP_STORED if f.suffix in {'.jpg','.webp','.png','.mp4','.zip','.blend','.bin'} else ZIP_DEFLATED
     z.write(f,'Cheoldanggan/'+f.as_posix(),compress_type=level,compresslevel=4 if level==ZIP_DEFLATED else None)
   check(temp)
   temp.replace(KIT)

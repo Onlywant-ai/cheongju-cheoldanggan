@@ -71,7 +71,7 @@
 | 작품 | 촬영 방식 |
 | --- | --- |
 | [**광장의 하루**](https://onlywant-ai.github.io/cheongju-cheoldanggan/media/day.mp4) | **24초 · 1080 × 1920 · 60fps**. 웹 장면에서 오후 2시부터 다음 날 오후 2시까지 한 시간을 1초에 담았습니다. 조작 표시와 소리가 없는 세로 영상입니다. |
-| [**4K 전경**](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan-4K.png) | **3840 × 2160 · PNG**. 맨 위 왼쪽 사진의 원본입니다. Blender에서 오후 2시의 철당간과 너희문고가 있는 상가를 한 프레임에 담았습니다. |
+| [**4K 전경**](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan-4K.png) | **3840 × 2160 · PNG**. 맨 위 왼쪽 사진의 원본입니다. Blender에서 오후 2시의 철당간과 너희문고가 있는 상가를 한 프레임에 담았습니다. |
 
 영상의 4초 지점은 저녁 6시, 10초는 자정, 16초는 다음 날 아침 6시입니다. 끝에서 처음으로 돌아갈 때 잎과 구름도 제자리로 이어지게 했습니다. [촬영 코드](tools/film.mjs)에서 매 프레임 해의 시각과 바람, 구름의 움직임을 각각 지정합니다.
 
@@ -162,15 +162,22 @@
 
 ## 브라우저에서 걸을 수 있게 만든 방법
 
-Blender에서는 철당간, 가로수, 건물과 조명을 한 공간에 배치했습니다. 웹에서는 그 공간을 내려받은 뒤 마우스를 움직이거나 걸을 때마다 **내 기기에서 카메라가 보는 장면을 다시 그립니다.** GitHub Pages가 처음 보내는 것은 실행 코드가 든 HTML과 장면 데이터 다섯 개입니다.
+Blender에서는 철당간, 가로수, 건물과 조명을 한 공간에 배치했습니다. 웹에서는 그 공간을 내려받은 뒤 마우스를 움직이거나 걸을 때마다 **내 기기에서 카메라가 보는 장면을 다시 그립니다.** 웹에서 처음 접속하면 실행 코드가 든 HTML, 로딩 사진 한 장과 장면 데이터 다섯 개를 받습니다.
 
 | 파일 | 브라우저에서 쓰는 곳 |
 | --- | --- |
+| `source/arrival-day.webp` 또는 `source/arrival-night.webp` | 광장에 들어가기 전 시작 시각에 맞춰 고르는 실물 사진 |
 | `assets/city.bin` | 건물과 광장의 입체 형태, 재질 정보, 나뭇잎의 위치와 방향 |
 | `assets/surfaces.bin` | 돌과 나무의 결, 녹, 입간판과 가게 안내문에 쓰는 표면 이미지 |
 | `source/cloud.hdr` | 하늘과 반사에 쓰는 구름의 색과 밝기 |
 | `assets/bounce.bin` | 오전의 간접광 |
 | `assets/sunpath.bin` | 한낮과 오후, 직사광이 없는 하늘의 간접광 |
+
+### 광장에 들어가기 전
+
+낮에 열면 두 지주 사이에서 철당간 꼭대기를 올려다본 사진이 먼저 나옵니다. 밤에 열면 그 기둥을 가까이서 볼 차례입니다. 철통의 이음매 아래로 한 줄씩 솟아 있는 글자가 보입니다. 두 장 모두 [국가유산청이 공개한 기록 사진](docs/SOURCES.md)입니다. 광장에 들어가서 [세 번째 철통](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=3&time=14:00)을 보면 어떤 부분을 3D로 옮겼는지 확인할 수 있습니다.
+
+진행 막대는 장면 파일을 받은 양, 모형과 재질을 읽은 정도, 빛과 그림자를 계산하는 단계에 맞춰 움직입니다. 첫 화면이 완성되면 사진이 사라지는 동안에도 걸을 수 있습니다.
 
 ### 나뭇잎은 어떻게 담았나
 
@@ -194,7 +201,7 @@ Blender에서는 철당간, 가로수, 건물과 조명을 한 공간에 배치�
 
 ## Blender에서 낮과 밤 열어 보기
 
-[편집용 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan.blend)을 열면 두 장면이 있습니다. Blender 4.5 LTS에서 만들었고, 사용한 표면 이미지도 파일 안에 넣었습니다.
+[편집용 Blender 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan.blend)을 열면 두 장면이 있습니다. Blender 4.5 LTS에서 만들었고, 사용한 표면 이미지도 파일 안에 넣었습니다.
 
 - **01 · 철당간 산책**에는 광장 모형과 산책 카메라가 있습니다. 초당 30프레임으로 630프레임, 21초 분량입니다.
 - **02 · 바람과 하루**에는 나뭇가지와 풀잎의 움직임, 해와 달, 시간에 따라 켜지고 꺼지는 조명이 있습니다. 3,600프레임 동안 하루가 흐릅니다.
@@ -216,8 +223,8 @@ Blender에서는 철당간, 가로수, 건물과 조명을 한 공간에 배치�
 ### 필요한 파일 고르기
 
 - **바로 걸어 보고 싶다면** [웹에서 실행](https://onlywant-ai.github.io/cheongju-cheoldanggan/)하세요. Chrome이나 Edge에서 그래픽 가속과 WebGL 2를 사용할 수 있어야 합니다.
-- **인터넷 없이 걷고 싶다면** [Cheoldanggan.html](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan.html) 하나를 내려받아 브라우저로 여세요. 광장 데이터와 실행 코드가 파일 안에 모두 들어 있습니다.
-- **모형과 코드까지 살펴보려면** [전체 프로젝트 ZIP](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/Cheoldanggan-Kit.zip)을 풀고 `outputs` 폴더에서 시작하세요. 실행용 HTML과 편집용 Blender 원본이 나란히 있습니다. [릴리스 검증값](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.1/SHA256SUMS.txt)에서 파일별 SHA-256을 확인할 수 있습니다.
+- **인터넷 없이 걷고 싶다면** [Cheoldanggan.html](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan.html) 하나를 내려받아 브라우저로 여세요. 광장 데이터와 실행 코드가 파일 안에 모두 들어 있습니다.
+- **모형과 코드까지 살펴보려면** [전체 프로젝트 ZIP](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/Cheoldanggan-Kit.zip)을 풀고 `outputs` 폴더에서 시작하세요. 실행용 HTML과 편집용 Blender 원본이 나란히 있습니다. [릴리스 검증값](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.2.0/SHA256SUMS.txt)에서 파일별 SHA-256을 확인할 수 있습니다.
 
 ### 웹 화면과 카메라 바꾸기
 
@@ -249,7 +256,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | `npm.cmd run study` | Blender 파일을 다시 열어 조명 방향, 나무의 움직임과 벽까지의 간격을 검사합니다. |
 | `npm.cmd run rebuild` | 형상과 재질을 꺼내고 보행 영역과 시간대별 간접광을 다시 계산한 뒤 웹과 오프라인 실행 파일을 만듭니다. |
 | `npm.cmd test` | Chrome에서 첫 입력, 보행과 충돌, 자동 산책, 여섯 비교 항목, 바람과 밤 조명을 확인합니다. |
-| `npm.cmd run test:pages` | 로컬 웹 서버에서 PC와 세로 화면의 시작 위치, 직접 연결한 시점과 조작을 확인합니다. |
+| `npm.cmd run test:pages` | 로컬 웹 서버에서 시작 사진, 로딩과 재시도, PC와 세로 화면의 시작 위치, 시점과 조작을 확인합니다. |
 
 이 프로젝트는 [GitHub Pages](https://onlywant-ai.github.io/cheongju-cheoldanggan/)에서 `main` 브랜치의 루트를 게시합니다. 코드와 함께 새로 만든 `index.html`과 바뀐 장면 데이터를 같은 커밋에 올립니다. [빌드부터 공개 주소 확인까지](docs/WEB.md)에 파일 구조와 명령을 정리했습니다.
 
@@ -259,6 +266,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 은행잎이 남아 있는 계절, 비 갠 바닥과 벤치, 꽃바구니 자전거, 나무의 위치, 해와 달의 경로와 조명 시각은 이 장면을 위해 연출했습니다. **너희문고를 비롯한 상호와 광고는 창작한 설정**입니다.
 
-주변 건물은 국토교통부 GIS건물통합정보(브이월드), 도로와 공원은 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 바탕으로 편집했습니다. 유산 해설과 명문의 출전, 하늘과 재질, 글꼴, Three.js의 출처와 이용 조건은 [자료 출처와 사용 조건](docs/SOURCES.md)에 정리했습니다.
+주변 건물은 국토교통부 GIS건물통합정보(브이월드), 도로와 공원은 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 바탕으로 편집했습니다. 시작 사진, 유산 해설과 명문의 출전, 하늘과 재질, 글꼴, Three.js의 출처와 이용 조건은 [자료 출처와 사용 조건](docs/SOURCES.md)에 정리했습니다.
 
 [광장으로 돌아가기](https://onlywant-ai.github.io/cheongju-cheoldanggan/)　·　[제작 노트](docs/MAKING.md)　·　[빌드와 배포](docs/WEB.md)　·　[실행 점검 기록](docs/checks.json)

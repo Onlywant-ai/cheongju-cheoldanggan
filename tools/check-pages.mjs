@@ -7,11 +7,12 @@ const name='cheongju-cheoldanggan'
 const hosted=process.argv.includes('public')
 const remote='https://onlywant-ai.github.io/'+name+'/'
 const manifest=JSON.parse(readFileSync('index.html','utf8').match(/<script id="files" type="application\/json">(.*?)<\/script>/)[1])
-const allow=new Map(manifest.map(([,p,n])=>[p.split('?')[0],n]))
+const allow=new Set(manifest.map(([,p])=>p.split('?')[0]))
+const photos=new Set(['source/arrival-day.webp','source/arrival-night.webp'])
 const server=createServer((req,res)=>{
  const relative=new URL(req.url,'http://localhost').pathname.slice(name.length+2)||'index.html'
- if(relative!=='index.html'&&!allow.has(relative)){res.writeHead(404);res.end();return}
- res.setHeader('Content-Type',relative==='index.html'?'text/html; charset=utf-8':'application/octet-stream')
+ if(relative!=='index.html'&&!allow.has(relative)&&!photos.has(relative)){res.writeHead(404);res.end();return}
+ res.setHeader('Content-Type',relative==='index.html'?'text/html; charset=utf-8':photos.has(relative)?'image/webp':'application/octet-stream')
  createReadStream(relative).pipe(res)
 })
 if(!hosted)await new Promise(done=>server.listen(0,'127.0.0.1',done))
@@ -39,18 +40,31 @@ try{
   page.on('console',m=>{if(m.type()==='error'||m.text().includes('GL_INVALID'))errors.push(m.text().slice(0,220))})
   // Record the first rendered minute before the live clock ticks on a slow device.
   await page.addInitScript(()=>{
-   const watch=new MutationObserver(()=>{
+   window.progressLog=[]
+   const watch=new MutationObserver(changes=>{
+    for(const m of changes)if(m.target.id==='line'&&m.attributeName==='aria-valuenow'){
+     window.progressLog.push(Number(m.target.getAttribute('aria-valuenow')))
+    }
     if(document.body?.dataset.ready!=='1')return
     window.firstMinute=document.querySelector('#sunclock time').textContent
     watch.disconnect()
    })
-   watch.observe(document,{subtree:true,attributes:true,attributeFilter:['data-ready']})
+   watch.observe(document,{subtree:true,attributes:true,attributeFilter:['data-ready','aria-valuenow']})
   })
   const request=await page.goto(home+query,{timeout:90000,waitUntil:'domcontentloaded'})
   assert.equal(request.status(),200)
   await page.waitForFunction(()=>document.body.dataset.ready==='1'||document.querySelector('#line').hidden,null,{timeout:90000})
   assert.equal(await page.locator('body').getAttribute('data-ready'),'1',await page.locator('#progressTitle').textContent())
-  for(const [path] of allow)assert(loaded.has('/'+name+'/'+path),path)
+  for(const path of allow)assert(loaded.has('/'+name+'/'+path),path)
+  const hour=Number((new URLSearchParams(query).get('time')||'14:00').slice(0,2))
+  const night=hour<6||hour>=18
+  for(const path of photos)assert.equal(loaded.has('/'+name+'/'+path),path.includes(night?'night':'day'))
+  assert.equal(await page.locator('#load').evaluate(node=>node.classList.contains('night')),night)
+  assert.equal(await page.locator('#load').evaluate(node=>node.inert),true)
+  assert.equal(await page.locator('#percent').textContent(),'100%')
+  const readings=await page.evaluate(()=>window.progressLog)
+  assert(readings.length>=3&&readings.at(-1)===100&&readings.some(n=>n>0&&n<50))
+  assert(readings.every((n,i)=>n<=100&&(!i||n>=readings[i-1])))
   const location=await page.locator('#locationName').textContent()
   const time=await page.evaluate(()=>window.firstMinute)
   assert.equal(time,new URLSearchParams(query).get('time')||'14:00')
@@ -73,6 +87,7 @@ try{
   await assertPlaying()
   if(label==='midnight')assert((await page.locator('#sunclock time').textContent()).startsWith('00:'))
   if(!label.endsWith('compare'))assert(await ui.isHidden())
+  await page.locator('#load').waitFor({state:'hidden',timeout:5000})
   await page.screenshot({path:folder+'/'+label+'.jpg',quality:93})
   if(label==='start'||label==='touch'){
    const click=sel=>label==='touch'?page.locator(sel).tap():page.locator(sel).click()
@@ -109,6 +124,31 @@ try{
    await assertPlaying()
   }
   assert.deepEqual(errors,[])
+  await page.close()
+ }
+ // Exercise the unhappy paths on the local server without touching the live site.
+ if(!hosted){
+  const page=await browser.newPage({viewport:{width:360,height:740},hasTouch:true,reducedMotion:'reduce'})
+  let lost=false
+  await page.route('**/assets/city.bin*',route=>route.fulfill({status:503}),{times:1})
+  await page.goto(home+'?time=18:00',{waitUntil:'domcontentloaded'})
+  await page.locator('#retry').waitFor({state:'visible'})
+  assert(await page.locator('#line').isHidden())
+  assert(await page.locator('#percent').isHidden())
+  assert.match(await page.locator('#progressTitle').innerText(),/연결/)
+  assert(await page.locator('#load').evaluate(e=>!e.inert&&e.classList.contains('night')&&e.getAnimations({subtree:true}).length===0))
+  await page.screenshot({path:folder+'/retry.jpg',quality:92})
+  // The cover photograph is optional. Losing it on retry must not block the game.
+  await page.route('**/source/arrival-night.webp*',route=>{lost=true;return route.abort()})
+  await page.locator('#retry').tap()
+  await page.waitForFunction(()=>document.body.dataset.ready==='1')
+  assert(lost)
+  assert(await page.locator('#arrivalArt').evaluate(img=>img.hidden))
+  assert(await page.locator('#load').isHidden())
+  assert(await page.locator('#ui').isHidden())
+  await page.locator('#view').tap()
+  assert(await page.locator('#ui').isVisible())
+  console.log('Download failure, retry, reduced motion and photo fallback passed')
   await page.close()
  }
 }finally{await browser.close();if(!hosted)server.close()}
