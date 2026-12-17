@@ -4,7 +4,7 @@
     "hdr": true,
     "samples": 4,
     "size": 4096,
-    "triangles": 3456535,
+    "triangles": 3441605,
     "batches": 240,
     "fixtures": 24,
     "movingBatches": 64
@@ -18,7 +18,7 @@
   },
   "clouds": {
     "sky": 22.13623,
-    "paving": 0.00199,
+    "paving": 0.00198,
     "sameAfterRedraw": 0,
     "loop": 0,
     "boundaryStep": 0.04392,
@@ -28,7 +28,7 @@
     "solarDisc": 255
   },
   "walk": {
-    "bookmarks": 15,
+    "bookmarks": 16,
     "reachableGridPoints": 182284,
     "totalClearPoints": 182284,
     "connectedAreaM2": 455.71,
@@ -57,20 +57,20 @@
     {
       "mode": 1,
       "camera": 2,
-      "meanDelta": 12.03,
-      "percent10": 25.349
+      "meanDelta": 12.021,
+      "percent10": 25.342
     },
     {
       "mode": 2,
       "camera": 3,
-      "meanDelta": 6.276,
-      "percent10": 14.501
+      "meanDelta": 6.272,
+      "percent10": 14.494
     },
     {
       "mode": 3,
       "camera": 2,
-      "meanDelta": 11.957,
-      "percent10": 40.738
+      "meanDelta": 11.956,
+      "percent10": 40.737
     },
     {
       "mode": 4,
@@ -82,13 +82,13 @@
       "mode": 5,
       "camera": 7,
       "meanDelta": 17.666,
-      "percent10": 75.704
+      "percent10": 75.709
     },
     {
       "mode": 6,
       "camera": 1,
-      "meanDelta": 32.699,
-      "percent10": 90.323
+      "meanDelta": 32.689,
+      "percent10": 90.316
     }
   ],
   "completeTour": [

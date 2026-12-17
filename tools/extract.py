@@ -75,7 +75,8 @@ def geometry(o):
  uv=array(me.uv_layers.active.data,'uv',2) if me.uv_layers.active else np.zeros((len(ix),2),dtype=np.float32)
  keep=np.ones(len(tri),dtype=bool)
  mnames=[m.name if m else 'S_grey' for m in me.materials]
- if group=='inside' or group=='city':
+ # Preserve every closed stroke on the indoor bookshop sign at close range.
+ if group in ('inside','city') and name!='SM_Room01_Sign':
   p=pos[ix[tri]];area=np.linalg.norm(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]),axis=1)
   keep&=area>(.0045 if group=='inside' else .035)
  if not keep.any():return

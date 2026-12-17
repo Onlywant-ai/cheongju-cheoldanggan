@@ -15,14 +15,14 @@
 | 걷기 · 둘러보기 | WASD 또는 방향키 · 드래그 | 왼쪽 원 밀기 · 빈 곳 쓸기 |
 | 확대 · 축소 | 휠 | 두 손가락 벌리기 · 오므리기 |
 | 시점 선택 | 하단의 장소 이름 또는 숫자 키 | 하단의 장소 이름 |
-| 시간 조절 | 왼쪽 위 시계 · Y로 정지와 재생 | 왼쪽 위 시계 |
+| 시간 조절 | 오른쪽 위 시계 · Y로 정지와 재생 | 오른쪽 위 시계 |
 | 화면 표시 전환 | H · 숨긴 뒤 짧게 클릭 | 눈 아이콘 · 다시 한 번 터치 |
 
 스페이스바를 누르면 카메라가 광장을 한 바퀴 돕니다. B를 눌러 그림자, 간접광, 재질, 소품, 대기와 빛, 형태가 각각 어떻게 달라지는지도 살펴보세요.
 
 ## 제작 영상과 이미지
 
-[광장의 하루 · 24초](https://onlywant-ai.github.io/cheongju-cheoldanggan/media/day.mp4)　·　[4K 전경 · 3840 × 2160](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.0.0/Cheoldanggan-4K.png)
+[광장의 하루 · 24초](https://onlywant-ai.github.io/cheongju-cheoldanggan/media/day.mp4)　·　[4K 전경 · 3840 × 2160](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/download/v2.1.0/Cheoldanggan-4K.png)
 
 ## 어떻게 만들었나
 
@@ -30,4 +30,4 @@
 
 [빛과 나무를 만든 과정](docs/MAKING.md)　·　[직접 빌드하고 GitHub Pages로 배포하기](docs/WEB.md)　·　[자료 출처와 사용 조건](docs/SOURCES.md)
 
-실제 장소를 바탕으로 각색한 3D 산책입니다. 가게 이름과 광고는 이 장면을 위해 지었습니다. 주변 건물은 국토교통부 GIS건물통합정보(브이월드), 도로와 공원은 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 바탕으로 편집했습니다.
+실제 장소를 바탕으로 각색한 3D 산책입니다. [너희문고와 카페](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=16&time=17:54)를 비롯한 가게 이름과 광고는 이 장면을 위해 지었습니다. 주변 건물은 국토교통부 GIS건물통합정보(브이월드), 도로와 공원은 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)의 자료를 바탕으로 편집했습니다.

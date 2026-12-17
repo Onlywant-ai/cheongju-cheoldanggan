@@ -51,7 +51,7 @@ try{
    safe++
   }
   const bookmarks=document.querySelectorAll('#chooser button').length
-  if(bookmarks!==15)throw Error('expected 15 preset views')
+  if(bookmarks!==16)throw Error('expected 16 preset views')
   for(let i=0;i<bookmarks;i++){
    demo.jump(i)
    if(ok[toId(demo.state.x,demo.state.y)]!==2)throw Error('bookmark blocked '+i)
@@ -96,8 +96,12 @@ try{
  await key('r')
  await page.mouse.move(565,258);await page.mouse.down();await page.mouse.move(843,428,{steps:6});await page.mouse.up()
  s=await state();assert(Math.abs(s.pitch-before.pitch)>.085&&Math.abs(s.yaw-before.yaw)>.08)
- const north=await page.locator('#compass').evaluate(el=>parseFloat(el.style.getPropertyValue('--north')))
- assert(Math.abs(north+s.yaw)<.0001,'compass heading must match the camera')
+ const layout=await page.evaluate(()=>{
+  const bounds=selector=>document.querySelector(selector).getBoundingClientRect()
+  return [bounds('.name').left<innerWidth/4,bounds('#sunclock').left>innerWidth/2,
+    bounds('.dock').bottom>innerHeight*.85,bounds('#tour').left>bounds('#location').right]
+ })
+ assert.deepEqual(layout,[true,true,true,true],'original badge, right clock and bottom dock')
  await page.mouse.wheel(0,-180);await settle();assert((await state()).zoom<1)
  await key('r')
  await tap('#location');await tap('#chooser button:nth-child(3)');assert.equal((await state()).index,2)
@@ -105,6 +109,7 @@ try{
  await key('h');assert((await state()).hidden);await key('h')
  assert.equal(await page.locator('dialog,#how').count(),0)
  await tap('#location')
+ await page.locator('.credits').scrollIntoViewIfNeeded()
  assert(await page.locator('.credits a[href*=openstreetmap]').isVisible())
  await key('Escape');assert(await page.locator('#chooser').isHidden())
  await key('2');await tap('#compare');assert.equal((await state()).mode,1)
@@ -164,7 +169,7 @@ try{
  await q.touchscreen.tap(195,310)
  await q.waitForTimeout(420);assert(await pad.isVisible())
  assert.equal(await q.locator('dialog,#how').count(),0)
- await q.locator('#hide').tap();assert(await pad.isHidden())
+ await q.locator('#hideTouch').tap();assert(await pad.isHidden())
  await q.touchscreen.tap(205,310);await q.waitForTimeout(420)
  assert(await pad.isVisible())
  const prev=await q.evaluate(()=>demo.state)

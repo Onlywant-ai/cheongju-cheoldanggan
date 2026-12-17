@@ -23,7 +23,8 @@ try{
  for(const [label,query,width,height] of [
   ['start','',1280,720],['moon','?view=12&time=23:15',1280,720],['compare','?view=2&compare=1',1280,720],['touch','',390,844],
   ['pines','?view=13&time=13:45',1440,900],['maples','?view=14&time=09:00',1440,900],
-  ['juniper','?view=15&time=09:35',1440,900],['touch-tree','?view=15&time=09:35',390,844]
+  ['juniper','?view=15&time=09:35',1440,900],['touch-tree','?view=15&time=09:35',390,844],
+  ['books','?view=16&time=17:54',1536,864],['touch-books','?view=16&time=17:54',390,844]
  ]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:label.startsWith('touch')})
   const errors=[],loaded=new Set(),start=Date.now()
@@ -42,6 +43,7 @@ try{
   const location=await page.locator('#locationName').textContent()
   const time=await page.locator('#sunclock time').textContent()
   console.log(label,location,time,'ready',Date.now()-start,'ms','resources',loaded.size)
+  if(label.endsWith('books'))assert.deepEqual([location,time],['너희문고 앞','17:54'])
   if(label==='moon'){assert.equal(location,'해와 달');assert.equal(time,'23:15')}
   const tree={pines:['돌담 너머 소나무','13:45'],maples:['단풍나무 벤치','09:00'],juniper:['가게 앞 향나무','09:35'],'touch-tree':['가게 앞 향나무','09:35']}[label]
   if(tree)assert.deepEqual([location,time],tree)
@@ -63,10 +65,10 @@ try{
    await page.screenshot({path:folder+'/'+label+'-playing.jpg',quality:93})
    await click('#location')
    const presets=page.locator('#chooser button')
-   assert.equal(await presets.count(),15)
+   assert.equal(await presets.count(),16)
    await presets.last().scrollIntoViewIfNeeded()
    await click('#chooser button:last-child')
-   assert.equal(await page.locator('#locationName').textContent(),'가게 앞 향나무')
+   assert.equal(await page.locator('#locationName').textContent(),'너희문고 앞')
    await click('#sunclock');await click('[data-hour="23.25"]')
    await click('#skyView')
    assert.equal(await page.locator('#sunclock time').textContent(),'23:15')

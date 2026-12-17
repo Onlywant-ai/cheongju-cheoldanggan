@@ -57,7 +57,6 @@ export function timePanel(change,toast,closeMenu){
  panel.onkeydown=e=>{
   if(e.code==='Space'||e.code.startsWith('Arrow')||e.code==='Home'||e.code==='End')e.stopPropagation()
  }
- el('closeWeather').onclick=()=>{toggle();chip.focus({preventScroll:true})}
  for(const b of periods)b.onclick=()=>{state.running=false;seek(+b.dataset.hour)}
  for(const b of speeds)b.onclick=()=>{state.period=+b.dataset.cycle;state.running=true;update(true)}
  document.addEventListener('pointerdown',e=>{

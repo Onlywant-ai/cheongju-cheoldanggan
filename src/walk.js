@@ -7,7 +7,8 @@ export const views=mainViews.concat([
  ['해와 달',[-2.62,10.7,1.18,-.25,-.5,6.24,73]],
  ['돌담 너머 소나무',[-10.75,7.05,1.62,-20.78,15.02,3.72,42]],
  ['단풍나무 벤치',[-6.35,-1.8,1.585,-19,3.3,3.45,43]],
- ['가게 앞 향나무',[-10.12,-6.85,1.55,-19.14,-3.4,2.65,43.3]]
+ ['가게 앞 향나무',[-10.12,-6.85,1.55,-19.14,-3.4,2.65,43.3]],
+ ['너희문고 앞',[-1.19,14.21,1.37,-3.68,20.5,2.36,56]]
 ])
 export const tourShots=[0,1,3,2,4,5,6], tourDuration=21
 export const lessons=[
@@ -38,13 +39,21 @@ export function controller(cam){
   const [x,y,h,tx,ty,th,fov]=q
   Object.assign(p,{x,y,h,yaw:Math.atan2(tx-x,ty-y),pitch:Math.atan2(th-h,Math.hypot(tx-x,ty-y)),fov,zoom:1,walked:false,index})
  }
- function preset(i){pose(views[i][1],i)}
+ function preset(i){
+  // In portrait, frame the bookstore and doorway from the same spot.
+  if(i===15&&cam.aspect<.86)pose([-1.19,14.21,1.37,-7.82,20.46,2.95,52],i)
+  else pose(views[i][1],i)
+ }
  function aim(){
   let angle=p.fov
   if(cam.aspect<1.25){
    // Retain the monument tip in portrait, and the full inscription/guide at tight stations.
    if(!p.walked&&p.index===0&&cam.aspect<.86)angle=92
    else angle=Math.min(103,Math.atan(Math.tan(angle*Math.PI/360)*Math.pow(1.25/cam.aspect,.72))*360/Math.PI)
+  }
+  if(p.index===15&&!p.walked){
+   // Keep both fascias in the landscape frame on 16:9 and ultrawide displays.
+   angle=cam.aspect<.86?clamp(2*Math.atan(.362/cam.aspect)*180/Math.PI,54,94):clamp(2*Math.atan(.96/cam.aspect)*180/Math.PI,36,98)
   }
   if(p.index===7&&!p.walked)angle=cam.aspect<1?91:71
   if((p.index===9||p.index===10)&&!p.walked&&cam.aspect<1.65){

@@ -16,13 +16,8 @@ async function start(){
  let current=small()?7:0,playing=false,began=0,mode=0,split=50,dirty=true,previous=performance.now(),hideUI=true,rest=false
  // The initial reveal is one-shot. A deliberate H / clean still lets the
  // player move and film with no overlay.
- let awaitingInput=true,tipEnd=0,drag=false,lastHeading
- const compass=el('compass')
- function heading(){
-  if(hideUI||lastHeading===p.yaw)return
-  lastHeading=p.yaw
-  compass.style.setProperty('--north',-p.yaw+'rad')
- }
+ let awaitingInput=true,tipEnd=0,drag=false
+ const points=el('points')
  const params=new URLSearchParams(location.search)
  let skyTime=0,skyMark=0,lastPaint=0
  const still=params.has('inspect')&&params.has('still')
@@ -37,7 +32,7 @@ async function start(){
  }
  function clearMotion(){keys.clear();taps.clear();stick.x=stick.y=0;el('pad').firstElementChild.style.transform='none';touches.clear();drag=false}
  function paint(){
-  ctl.aim();heading()
+  ctl.aim()
   render.weather(weather.hour,weather.windTime)
   weather.changed=false
   if(mode){
@@ -58,19 +53,18 @@ async function start(){
  function chooser(open){
   if(open&&times.opened)times.toggle()
   nav.hidden=!open;el('location').setAttribute('aria-expanded',String(open))
-  root.classList.toggle('choosing',open)
   if(open)nav.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})
  }
  function caption(index,walking=false){
-  el('point').textContent=walking?'시점 선택':two(index+1)+' / '+two(views.length)
+  el('point').textContent=walking?'··':two(index+1)
   el('locationName').textContent=walking?'자유 산책':views[index][0]
-  for(let i=0;i<nav.children.length;i++)nav.children[i].setAttribute('aria-current',String(i===index&&!walking))
+  for(let i=0;i<points.children.length;i++)points.children[i].setAttribute('aria-current',String(i===index&&!walking))
  }
  function showUI(show){
   awaitingInput=false
   root.hidden=!show;hideUI=!show
-  if(show)heading()
-  else{
+  el('track').hidden=hideUI||!playing
+  if(!show){
    times.toggle();el('tip').hidden=true
    if(root.contains(document.activeElement))canvas.focus({preventScroll:true})
   }
@@ -85,7 +79,7 @@ async function start(){
   el('tour').setAttribute('aria-label',on?'산책 정지':'자동 산책')
   el('tour').setAttribute('aria-pressed',String(on))
   el('tour').title=on?'산책 정지 (Space)':'21초 자동 산책 (Space)'
-  el('elapsed').style.strokeDashoffset=100
+  el('track').hidden=!on||hideUI;el('elapsed').style.width='0%'
   dirty=true
  }
  function at(t){
@@ -104,7 +98,7 @@ async function start(){
   mode=to;render.wind(0);root.classList.toggle('comparing',!!mode)
   el('compare').setAttribute('aria-pressed',String(!!mode))
   el('compare').querySelector('span').textContent=mode?'비교 닫기':'제작 비교'
-  el('compare').querySelector('use').setAttribute('href',mode?'#close':'#scenes')
+  el('compare').querySelector('use').setAttribute('href',mode?'#close':'#split')
   el('compare').setAttribute('aria-label',mode?'비교 닫기':'제작 비교')
   el('compare').title=mode?'비교 닫기 (B)':'제작 비교 (B)'
   mask.hidden=tray.hidden=!mode
@@ -120,7 +114,7 @@ async function start(){
  }
  for(let i=0;i<views.length;i++){
   const b=document.createElement('button'),n=document.createElement('small')
-  n.textContent=two(i+1);b.append(n,views[i][0]);b.onclick=()=>jump(i);nav.append(b)
+  n.textContent=two(i+1);b.append(n,views[i][0]);b.onclick=()=>jump(i);points.append(b)
  }
  for(let i=0;i<lessons.length;i++){
   const b=document.createElement('button')
@@ -129,12 +123,10 @@ async function start(){
  el('best').onclick=()=>{if(mode)jump(lessons[mode-1][3])}
  el('skyView').onclick=()=>{times.toggle();jump(11)}
  el('location').onclick=()=>chooser(nav.hidden)
- el('closeChooser').onclick=()=>{chooser(false);el('location').focus({preventScroll:true})}
- el('scrim').onclick=()=>chooser(false)
  el('prev').onclick=()=>jump(current-1);el('next').onclick=()=>jump(current+1)
  el('tour').onclick=()=>tour(!playing)
  el('compare').onclick=()=>compare(mode?0:1)
- el('hide').onclick=()=>showUI(false)
+ el('hide').onclick=el('hideTouch').onclick=()=>showUI(false)
  const fullscreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('이 환경에서는 전체 화면을 지원하지 않습니다.')}}
  el('full').onclick=fullscreen
  if(!document.fullscreenEnabled)el('full').hidden=true
@@ -142,7 +134,6 @@ async function start(){
   const full=!!document.fullscreenElement
   el('full').title=full?'전체 화면 종료 (F)':'전체 화면 (F)'
   el('full').setAttribute('aria-label',full?'전체 화면 종료':'전체 화면')
-  el('full').querySelector('span').textContent=full?'화면 축소':'전체 화면'
   el('full').querySelector('use').setAttribute('href',full?'#shrink':'#expand')
  })
  function exit(){
@@ -232,7 +223,7 @@ async function start(){
   }
   if(playing){
    const t=Math.max(0,(time-began)/1000)
-   at(Math.min(t,tourDuration));el('elapsed').style.strokeDashoffset=100*(1-Math.min(1,t/tourDuration))
+   at(Math.min(t,tourDuration));el('elapsed').style.width=Math.min(100,100*t/tourDuration)+'%'
    if(t>=tourDuration)tour(false)
   }else if(!mode){
    const held=k=>keys.has(k)||taps.has(k)
@@ -271,7 +262,7 @@ async function start(){
  }
  el('loaded').style.width='100%';paint()
  await waitPaint()
- el('load').hidden=true;root.hidden=hideUI;heading()
+ el('load').hidden=true;root.hidden=hideUI
  document.body.dataset.ready='1';previous=performance.now()
  requestAnimationFrame(tick)
 }

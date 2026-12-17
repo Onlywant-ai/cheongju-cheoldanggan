@@ -52,8 +52,8 @@ try{
   })
   print('menu',614,1126,cream,()=>{
    rect(33,34,548,1058,teal);rect(38,39,538,1048,cream)
-   text('볕결서가',307,167,102,teal,790,'center',480,'Noto Serif KR')
-   text('B Y E O T     B O O K S',307,267,30,brown,650)
+   text('너희문고',307,167,108,teal,780,'center',480,'Noto Sans KR')
+   text('N E O H U I   B O O K S',307,267,30,brown,650)
    circle(307,454,109,orange)
    path('M98 447 Q235 443 307 510 Q390 444 516 447 V578 Q385 575 307 644 Q230 575 98 578Z',teal)
    rect(305,515,4,120,cream)
@@ -72,7 +72,7 @@ try{
    ['신간 도서','NEW ARRIVALS'],['계산대','CHECKOUT'],['오늘의 커피','HAND DRIP'],['주문 · 픽업','ORDER & PICKUP'],
    ['피팅룸','FITTING ROOM'],['신상품','NEW SEASON'],['모바일','MOBILE'],['액세서리','ACCESSORIES'],
    ['안경테','FRAMES'],['선글라스','SUNGLASSES'],['스니커즈','SNEAKERS'],['가죽 공방','LEATHER GOODS'],
-   ['볕결서가','BYEOT BOOKS'],['커피 · 디저트','DALMOK BREW'],['하루빛안경','EYEWEAR'],['온길톡','MOBILE STORE'],
+   ['너희문고','NEOHUI BOOKS'],['커피 · 디저트','DALMOK BREW'],['하루빛안경','EYEWEAR'],['온길톡','MOBILE STORE'],
    ['광장','CHEOLDANGGAN'],['성안길','SEONGAN-GIL'],['일반 쓰레기','WASTE'],['재활용','RECYCLE']
   ]
   print('district',2048,2048,teal,()=>{
@@ -99,7 +99,7 @@ try{
     }else if(i===26||i===27){
      rect(0,0,512,256,cream);circle(394,110,88,i===26?orange:gold)
      path('M0 257 Q130 156 213 208 T528 122 V270 H0Z',teal)
-     left(i===26?'가을 산책':'동네의 책',66,51,teal);left(i===26?'WALKING GOODS':'BYEOT BOOKS',132,25,brown)
+     left(i===26?'가을 산책':'동네의 책',66,51,teal);left(i===26?'WALKING GOODS':'NEOHUI BOOKS',132,25,brown)
     }else if(i===29){
      rect(0,0,512,256,cream)
      ;['E','F  P','T  O  Z','L  P  E  D'].forEach((s,k)=>text(s,256,45+61*k,58-k*9,teal,850))
