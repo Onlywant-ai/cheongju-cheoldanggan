@@ -1,4 +1,4 @@
-# 청주 용두사지 철당간 앞에서
+# 청주 용두사지 철당간
 
 [**광장 걷기**](https://onlywant-ai.github.io/cheongju-cheoldanggan/)　·　[밤에 보기](https://onlywant-ai.github.io/cheongju-cheoldanggan/?view=12&time=23:15)　·　[Blender 원본과 오프라인 실행 파일](https://github.com/onlywant-ai/cheongju-cheoldanggan/releases/latest)
 
